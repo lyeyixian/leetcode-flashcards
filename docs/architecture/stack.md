@@ -17,9 +17,10 @@ The frameworks and libraries, each with its job. A row marked "Proposed" is not 
 | API schemas and docs | Zod, `@hono/zod-openapi`, `@scalar/hono-api-reference` | Checks each request, and serves the OpenAPI document at `/api/openapi.json` and the docs page at `/api/docs` | [ADR-0016](../adr/0016-openapi-docs-from-zod-schemas-with-the-hc-client.md) |
 | Progress database | SQLite, one file | The rating log and the synced state of all devices | [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md) |
 | Database access | Drizzle ORM, `better-sqlite3`, `drizzle-kit` | Typed queries, and SQL migration files that run at start | [ADR-0017](../adr/0017-drizzle-orm-on-better-sqlite3.md) |
-| Unit tests | Vitest | The scheduler, the cards of a day, the content reader and the API routes | Proposed |
-| End-to-end tests | Playwright, iPhone viewport | A practice session, and a rating that fails to send | Proposed |
-| Checks | GitHub Actions on each pull request | Type check, lint, unit tests, end-to-end tests and the build must pass | Proposed |
+| Lint and format | Biome | Lint and format of all TypeScript | [ADR-0023](../adr/0023-three-test-layers-and-checks-on-each-pull-request.md) |
+| Unit and API tests | Vitest | The scheduler, the cards of a day, the content reader, and each API route in-process | [ADR-0023](../adr/0023-three-test-layers-and-checks-on-each-pull-request.md) |
+| Browser tests | Playwright, iPhone and desktop sizes | One test for each acceptance criterion | [ADR-0023](../adr/0023-three-test-layers-and-checks-on-each-pull-request.md) |
+| Checks | GitHub Actions on each pull request | Lint, type check, Vitest, Playwright and the image build must pass | [ADR-0023](../adr/0023-three-test-layers-and-checks-on-each-pull-request.md) |
 | Release | GitHub Actions, GHCR, a systemd timer | Builds the two images on each merge and pulls them to the home server | [ADR-0011](../adr/0011-release-an-image-on-ghcr-that-the-home-server-pulls.md) |
 | Runtime | Docker Compose on the home server | Runs the web app and the Sync API | [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md), [ADR-0019](../adr/0019-next-js-web-app-next-to-the-hono-api.md) |
 | Access | Tailscale Serve | HTTPS on the tailnet, and the login of each request | [ADR-0009](../adr/0009-reach-the-home-server-through-tailscale-serve.md), [ADR-0010](../adr/0010-the-api-trusts-the-tailscale-identity-of-the-owner.md) |
