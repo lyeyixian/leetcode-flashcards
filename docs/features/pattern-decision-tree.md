@@ -49,3 +49,4 @@ The pattern decision tree is a set of yes or no questions about a problem. Each 
 
 - **The tree is on the patterns page and on each card.** You asked for it on 20 Nov 2026 from the research.
 - **The labels `Yes`, `No` and `Back`.** You agreed to these on 6 Dec 2026.
+- **Go back one question.** You agreed on 6 Dec 2026 that `Back` takes you to the question before, so you can change your answer.
