@@ -1,6 +1,6 @@
 # ADR-0002: FSRS schedules the reviews
 
-**Status:** Proposed (2026-11-23)
+**Status:** Accepted (2026-12-06)
 
 ## Context
 
