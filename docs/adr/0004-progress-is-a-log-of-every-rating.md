@@ -10,7 +10,7 @@ Options: a log of every rating, the latest state for each card, a ready-made syn
 
 ## Decision
 
-Each rating is one entry in an append-only log. An entry has a random ID, the card, the rating, the time and the device. Since [ADR-0018](0018-the-server-holds-the-progress-with-a-retry-queue.md), the Sync API holds the log and the web app keeps only the entries that failed to send. The web app calculates the state of each card from the log. Each setting keeps only its latest value, and the newest change wins.
+Each rating is one entry in an append-only log. An entry has a random ID, the card, the rating, the time and the device. Since [ADR-0018](0018-the-server-holds-the-progress-with-a-retry-queue.md), the Sync API holds the log and the web app keeps only the entries that failed to send. The web app calculates the state of each card from the log. Each setting keeps only its latest value. [ADR-0022](0022-the-last-setting-change-to-arrive-wins.md) says which change wins.
 
 ## Consequences
 
