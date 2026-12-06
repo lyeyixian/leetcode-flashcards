@@ -51,12 +51,10 @@ The pattern quiz is a fast second mode. It shows only the problem and asks you t
 - **When** I open `Pattern quiz`
 - **Then** I see the message `Practise some cards first`
 
-## Assumptions
-
-- Criteria 5, 6 and 7 are my choices. A quiz on cards you never saw tests guessing, not recall.
-- The labels `Next` and `Practise some cards first` are my proposal.
-
 ## Decisions
 
 - **The quiz is in.** You chose this on 20 Nov 2026.
 - **The name `Pattern quiz`.** You chose this name on 26 Nov 2026, over `Drill`.
+- **Only cards you saw.** You agreed on 6 Dec 2026. A quiz on cards you never saw tests guessing, not recall.
+- **The quiz does not change the schedule.** You agreed to this on 6 Dec 2026.
+- **The labels `Next` and `Practise some cards first`.** You agreed to these on 6 Dec 2026.
