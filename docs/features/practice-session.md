@@ -121,7 +121,6 @@ The rules are:
 ## Assumptions
 
 - About 110 cards from the problems you attempted are new cards on the first day. At 5 a day, the first pass takes about 22 days.
-- The labels `Start`, `New cards a day`, `All done for today` and `5 more cards` are my proposal.
 
 ## Decisions
 
@@ -133,3 +132,7 @@ The rules are:
 - **A rule under each rating button.** You agreed to this on 20 Nov 2026 from the research.
 - **You can keep going after the new cards for the day.** You asked for this on 6 Dec 2026. `5 more cards` takes cards from the problems you attempted. `New problem` stays for problems you never attempted. Extra cards come back on the normal schedule.
 - **New cards are a window over the backlog.** You said on 6 Dec 2026 that the 5 a day is a sliding window over the backlog. New cards that you did not reach come first the next day, and they do not add to the 5. Ratings you gave stay.
+- **No limit on due cards, and no count of cards due tomorrow.** You chose on 6 Dec 2026 to keep due cards with no limit, and not to show how many cards are due tomorrow.
+- **The start screen, the done screen and picking up partway.** You agreed to criteria 1, 11 and 12 on 6 Dec 2026.
+- **The day ends at midnight on your phone.** You agreed to this on 6 Dec 2026.
+- **The labels `Start`, `New cards a day`, `All done for today` and `5 more cards`.** You agreed to these on 6 Dec 2026.
