@@ -7,7 +7,7 @@ The frameworks and libraries, each with its job. A row marked "Proposed" is not 
 | Language | TypeScript | All app code, in the web app and the Sync API | [ADR-0003](../adr/0003-react-with-vite-and-typescript.md), [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md) |
 | Repo layout | One repo: `web/`, `api/`, `content/`, as pnpm workspaces | Keeps the web app, the API and the content apart | Proposed |
 | Content format | Markdown with YAML front matter | Problem cards and pattern pages in `content/` | [ADR-0001](../adr/0001-card-content-as-markdown-in-the-repo.md) |
-| Content build | `gray-matter` and `zod`, in a Vite plugin | Reads the Markdown at build time, and fails the build on a card that breaks the format | Proposed |
+| Content build | `gray-matter` and `zod`, in a Vite plugin | Reads the cards, the pattern pages and the list files at build time, and fails the build on a file that breaks the format | Proposed |
 | UI framework | React | All pages and the session state | [ADR-0003](../adr/0003-react-with-vite-and-typescript.md) |
 | Routing | React Router | The pages and the bottom menu | Proposed |
 | Build | Vite | Builds the static files of the web app | [ADR-0003](../adr/0003-react-with-vite-and-typescript.md) |

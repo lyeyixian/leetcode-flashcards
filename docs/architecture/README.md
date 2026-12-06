@@ -76,11 +76,13 @@ flowchart TB
 
 | Container | Technology | Job |
 |---|---|---|
-| Card content | Markdown files in `content/` | Holds the problem cards and the pattern pages. The build turns them into data for the web app. See [ADR-0001](../adr/0001-card-content-as-markdown-in-the-repo.md). |
-| Web app | React, TypeScript, Vite | Shows all pages, runs the practice session and the drill, and schedules each card. It runs in the browser of the iPhone and works with no signal. See [ADR-0003](../adr/0003-react-with-vite-and-typescript.md). |
-| Device store | IndexedDB in the browser | Holds the rating log and the settings on one device, and marks each entry that is not synced yet. See [ADR-0004](../adr/0004-progress-is-a-log-of-every-rating.md). |
+| Card content | Markdown and YAML files in `content/` | Holds the problem cards, the pattern pages, and the lists. A list file gives the problems of Blind 75, a NeetCode list or one company, in order. One more file names all the companies on LeetCode, for `Add company`. The list files are a proposal. The build turns all of it into data for the web app. See [ADR-0001](../adr/0001-card-content-as-markdown-in-the-repo.md). |
+| Web app | React, TypeScript, Vite | Shows all pages, runs the practice session and the pattern quiz, and schedules each card. It runs in the browser of the iPhone and works with no signal. See [ADR-0003](../adr/0003-react-with-vite-and-typescript.md). |
+| Device store | IndexedDB in the browser | Holds the rating log and the synced state on one device, and marks each entry that is not synced yet. See [ADR-0004](../adr/0004-progress-is-a-log-of-every-rating.md). |
 | Sync API | TypeScript on Node.js | Adds the new log entries of a device, and returns the entries that the device does not have. It also serves the built files of the web app. It accepts only requests from the owner. See [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md) and [ADR-0010](../adr/0010-the-api-trusts-the-tailscale-identity-of-the-owner.md). |
-| Progress database | One SQLite file | Holds the rating log and the settings of all devices. |
+| Progress database | One SQLite file | Holds the rating log and the synced state of all devices. |
+
+The synced state is the settings, the company list in its order, and the ticks on the desk list. Each item keeps only its latest value, and the newest change wins. This split is a proposal.
 
 The Sync API serves the web app files as well as the API. This is a proposal. A second container for the static files is the alternative.
 
