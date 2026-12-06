@@ -23,4 +23,4 @@ The frameworks and libraries, each with its job. A row marked "Proposed" is not 
 | Release | GitHub Actions, GHCR, a systemd timer | Builds the two images on each merge and pulls them to the home server | [ADR-0011](../adr/0011-release-an-image-on-ghcr-that-the-home-server-pulls.md) |
 | Runtime | Docker Compose on the home server | Runs the web app and the Sync API | [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md), [ADR-0019](../adr/0019-next-js-web-app-next-to-the-hono-api.md) |
 | Access | Tailscale Serve | HTTPS on the tailnet, and the login of each request | [ADR-0009](../adr/0009-reach-the-home-server-through-tailscale-serve.md), [ADR-0010](../adr/0010-the-api-trusts-the-tailscale-identity-of-the-owner.md) |
-| Backup | A daily `sqlite3 .backup` on a systemd timer, 14 copies kept | Undoes a bad write on the server | [ADR-0012](../adr/0012-back-up-on-the-server-and-rebuild-from-a-device.md) |
+| Backup | A daily `sqlite3 .backup` on a systemd timer, 14 copies kept | Undoes a bad write on the server | [ADR-0020](../adr/0020-daily-backups-on-the-same-disk.md) |
