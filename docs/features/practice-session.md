@@ -87,7 +87,7 @@ The rules are:
 - **When** I open `Practice`
 - **Then** I see the message `All done for today`
 - **And** I see the date when the next card is due
-- **And** I see the `Pattern quiz` and the `New problem` button as other things to do
+- **And** I see the `5 more cards` button, `Pattern quiz` and the `New problem` button as other things to do
 
 ### 12. Stop in the middle of a session
 
@@ -96,10 +96,24 @@ The rules are:
 - **Then** the ratings I gave are kept
 - **And** the session continues from the next card that I did not rate
 
+### 13. Keep going with 5 more cards
+
+- **Given** I finished today's cards and I have cards from problems that I attempted that I did not see yet
+- **When** I tap `5 more cards`
+- **Then** I get the next 5 of those cards, in the same mix as new cards
+- **And** after them I see `All done for today` and the `5 more cards` button again
+
+### 14. No more cards to add
+
+- **Given** I saw every card from the problems that I attempted
+- **When** I finish today's cards
+- **Then** I do not see the `5 more cards` button
+- **And** I can still tap `New problem`
+
 ## Assumptions
 
 - About 110 cards from the problems you attempted are new cards on the first day. At 5 a day, the first pass takes about 22 days.
-- The labels `Start`, `New cards a day` and `All done for today` are my proposal.
+- The labels `Start`, `New cards a day`, `All done for today` and `5 more cards` are my proposal.
 
 ## Decisions
 
@@ -109,3 +123,4 @@ The rules are:
 - **5 new cards a day, with a setting.** You chose the default and asked for the setting on 20 Nov 2026.
 - **New cards mix the patterns after each pattern's first problems.** You chose this on 20 Nov 2026, over new cards in list order.
 - **A rule under each rating button.** You agreed to this on 20 Nov 2026 from the research.
+- **You can keep going after the new cards for the day.** You asked for this on 6 Dec 2026. `5 more cards` takes cards from the problems you attempted. `New problem` stays for problems you never attempted. Extra cards come back on the normal schedule.
