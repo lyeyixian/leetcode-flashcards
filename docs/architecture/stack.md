@@ -16,7 +16,8 @@ The frameworks and libraries, each with its job. A row marked "Proposed" is not 
 | Device store | IndexedDB, through Dexie | The rating log and the settings on one device | [ADR-0004](../adr/0004-progress-is-a-log-of-every-rating.md) |
 | API framework | Hono on Node.js, with the `hc` typed client | The sync routes, and typed calls from the web app | [ADR-0015](../adr/0015-hono-for-the-sync-api.md) |
 | API schemas and docs | Zod, `@hono/zod-openapi`, `@scalar/hono-api-reference` | Checks each request, and serves the OpenAPI document at `/api/openapi.json` and the docs page at `/api/docs` | [ADR-0016](../adr/0016-openapi-docs-from-zod-schemas-with-the-hc-client.md) |
-| Progress database | SQLite, one file, through `better-sqlite3` | The rating log and the settings of all devices | [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md) |
+| Progress database | SQLite, one file | The rating log and the synced state of all devices | [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md) |
+| Database access | Drizzle ORM, `better-sqlite3`, `drizzle-kit` | Typed queries, and SQL migration files that run at start | [ADR-0017](../adr/0017-drizzle-orm-on-better-sqlite3.md) |
 | Unit tests | Vitest | The scheduler, the log merge, the content parser and the API routes | Proposed |
 | End-to-end tests | Playwright, iPhone viewport | A practice session, offline and online | Proposed |
 | Checks | GitHub Actions on each pull request | Type check, lint, unit tests, end-to-end tests and the build must pass | Proposed |
