@@ -12,7 +12,7 @@ The frameworks and libraries, each with its job. A row marked "Proposed" is not 
 | Routing | React Router | The pages and the bottom menu | Proposed |
 | Build | Vite | Builds the static files of the web app | [ADR-0003](../adr/0003-react-with-vite-and-typescript.md) |
 | Offline and install | `vite-plugin-pwa` (Workbox) | The service worker cache and the home screen manifest | Proposed |
-| Scheduler | `ts-fsrs` | Calculates the next due date of each card | Proposed |
+| Scheduler | `ts-fsrs` | Calculates the next due date of each card | [ADR-0002](../adr/0002-fsrs-schedules-the-reviews.md) |
 | Device store | IndexedDB, through Dexie | The rating log and the settings on one device | [ADR-0004](../adr/0004-progress-is-a-log-of-every-rating.md) |
 | API framework | Hono on Node.js | The sync routes, and the web app files | Proposed |
 | Progress database | SQLite, one file, through `better-sqlite3` | The rating log and the settings of all devices | [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md) |
