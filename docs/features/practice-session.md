@@ -110,6 +110,14 @@ The rules are:
 - **Then** I do not see the `5 more cards` button
 - **And** I can still tap `New problem`
 
+### 15. The day ends before I finish
+
+- **Given** I stopped a session before I finished today's cards
+- **When** I open `Practice` after midnight on my phone
+- **Then** the ratings I gave the day before are kept
+- **And** the due cards that I did not reach are still due, with the cards due that day
+- **And** I get 5 new cards, starting with the new cards that I did not reach the day before
+
 ## Assumptions
 
 - About 110 cards from the problems you attempted are new cards on the first day. At 5 a day, the first pass takes about 22 days.
@@ -124,3 +132,4 @@ The rules are:
 - **New cards mix the patterns after each pattern's first problems.** You chose this on 20 Nov 2026, over new cards in list order.
 - **A rule under each rating button.** You agreed to this on 20 Nov 2026 from the research.
 - **You can keep going after the new cards for the day.** You asked for this on 6 Dec 2026. `5 more cards` takes cards from the problems you attempted. `New problem` stays for problems you never attempted. Extra cards come back on the normal schedule.
+- **New cards are a window over the backlog.** You said on 6 Dec 2026 that the 5 a day is a sliding window over the backlog. New cards that you did not reach come first the next day, and they do not add to the 5. Ratings you gave stay.
