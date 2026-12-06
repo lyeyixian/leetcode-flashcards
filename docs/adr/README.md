@@ -15,3 +15,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0009](0009-reach-the-home-server-through-tailscale-serve.md) | Reach the home server through Tailscale Serve | Accepted |
 | [0010](0010-the-api-trusts-the-tailscale-identity-of-the-owner.md) | The API trusts the Tailscale identity of the owner | Accepted |
 | [0011](0011-release-an-image-on-ghcr-that-the-home-server-pulls.md) | Release an image on GHCR that the home server pulls | Accepted |
+| [0012](0012-back-up-on-the-server-and-rebuild-from-a-device.md) | Back up on the server and rebuild from a device | Accepted |

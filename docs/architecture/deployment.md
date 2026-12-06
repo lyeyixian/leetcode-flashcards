@@ -94,4 +94,4 @@ These steps prepare the home server. They are a proposal until the first release
 3. Bind the Sync API to `127.0.0.1` on a free port.
 4. Add a Tailscale Serve service for the site that forwards HTTPS to that port.
 5. Add the systemd timer that pulls the image every 15 minutes.
-6. Add a daily backup of the SQLite file.
+6. Add the systemd timer that copies the SQLite file to the backup folder each day, and keeps 14 copies. See [ADR-0012](../adr/0012-back-up-on-the-server-and-rebuild-from-a-device.md).
