@@ -4,7 +4,7 @@ LeetCode flashcards is a practice site for your phone. You use it on your commut
 
 ## Features
 
-- [Every page](every-page.md). The rules that apply on all pages: phone size, no signal, home screen, progress on all your devices.
+- [Every page](every-page.md). The rules that apply on all pages: phone size, taps only, home screen, the connection, progress on all your devices.
 - [Practice session](practice-session.md). You review the cards that are due today, then a small number of new cards.
 - [Flashcard](flashcard.md). You read a problem, commit to each step in your head, and reveal the steps one at a time.
 - [List tags](list-tags.md). You see on the front of a card which popular lists and companies the problem is on.
