@@ -4,7 +4,7 @@
 
 ## Context
 
-The project has three parts: the web app, the Sync API ([ADR-0008](0008-a-small-sync-api-with-sqlite-on-the-home-server.md)) and the card content ([ADR-0001](0001-card-content-as-markdown-in-the-repo.md)). The web app and the API share the shape of a log entry. One image holds the API and the built web app ([ADR-0011](0011-release-an-image-on-ghcr-that-the-home-server-pulls.md)).
+The project has three parts: the web app, the Sync API ([ADR-0008](0008-a-small-sync-api-with-sqlite-on-the-home-server.md)) and the card content ([ADR-0001](0001-card-content-as-markdown-in-the-repo.md)). The web app and the API share the shape of a log entry. 
 
 ## Decision
 

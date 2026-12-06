@@ -10,7 +10,7 @@ Options: an image on GHCR that the server pulls, a GitHub Action that deploys ov
 
 ## Decision
 
-On each merge to `main`, a GitHub Action builds one image and pushes it to `ghcr.io/lyeyixian/leetcode-flashcards` with the tags `latest` and the commit SHA. A systemd timer on the home server runs `docker compose pull` and `docker compose up -d` every 15 minutes.
+On each merge to `main`, a GitHub Action builds the images and pushes them to GHCR with the tags `latest` and the commit SHA. Since [ADR-0019](0019-next-js-web-app-next-to-the-hono-api.md) there are two images, `ghcr.io/lyeyixian/leetcode-flashcards-web` and `ghcr.io/lyeyixian/leetcode-flashcards-api`. A systemd timer on the home server runs `docker compose pull` and `docker compose up -d` every 15 minutes.
 
 ## Consequences
 

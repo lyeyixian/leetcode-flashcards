@@ -6,7 +6,7 @@ One file per decision. A decision that changes gets a new file, and the status o
 |---|---|---|
 | [0001](0001-card-content-as-markdown-in-the-repo.md) | Card content as Markdown files in the repo | Accepted |
 | [0002](0002-fsrs-schedules-the-reviews.md) | FSRS schedules the reviews | Accepted |
-| [0003](0003-react-with-vite-and-typescript.md) | React with Vite and TypeScript | Accepted |
+| [0003](0003-react-with-vite-and-typescript.md) | React with Vite and TypeScript | Superseded by [0019](0019-next-js-web-app-next-to-the-hono-api.md) |
 | [0004](0004-progress-is-a-log-of-every-rating.md) | Progress is a log of every rating | Accepted |
 | [0005](0005-supabase-holds-the-synced-progress.md) | Supabase holds the synced progress | Superseded by [0008](0008-a-small-sync-api-with-sqlite-on-the-home-server.md) |
 | [0006](0006-sign-in-with-github-through-supabase-auth.md) | Sign in with GitHub through Supabase Auth | Superseded by [0010](0010-the-api-trusts-the-tailscale-identity-of-the-owner.md) |
@@ -22,3 +22,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0016](0016-openapi-docs-from-zod-schemas-with-the-hc-client.md) | OpenAPI docs from Zod schemas, with the hc client | Accepted |
 | [0017](0017-drizzle-orm-on-better-sqlite3.md) | Drizzle ORM on better-sqlite3 | Accepted |
 | [0018](0018-the-server-holds-the-progress-with-a-retry-queue.md) | The server holds the progress, with a retry queue | Accepted |
+| [0019](0019-next-js-web-app-next-to-the-hono-api.md) | A Next.js web app next to the Hono API | Accepted |
