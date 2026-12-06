@@ -10,7 +10,7 @@ Options: a server copy plus a rebuild from a device, the same with an off-site c
 
 ## Decision
 
-A systemd timer on the home server runs `sqlite3 .backup` once a day into a backup folder outside the Docker volume, and keeps the last 14 copies. The web app has a `Rebuild from this device` action that sends the full log and synced state of the device to the Sync API, which adds each entry it does not have.
+A systemd timer on the home server runs `sqlite3 .backup` once a day into a backup folder outside the Docker volume, and keeps the last 14 copies. Since [ADR-0018](0018-the-server-holds-the-progress-with-a-retry-queue.md), devices do not hold the full log, and the rebuild is open again. Before that, the web app had a `Rebuild from this device` action that sends the full log and synced state of the device to the Sync API, which adds each entry it does not have.
 
 ## Consequences
 
