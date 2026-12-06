@@ -24,3 +24,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0018](0018-the-server-holds-the-progress-with-a-retry-queue.md) | The server holds the progress, with a retry queue | Accepted |
 | [0019](0019-next-js-web-app-next-to-the-hono-api.md) | A Next.js web app next to the Hono API | Accepted |
 | [0020](0020-daily-backups-on-the-same-disk.md) | Daily backups on the same disk | Accepted |
+| [0021](0021-one-yaml-file-per-list.md) | One YAML file per list | Accepted |

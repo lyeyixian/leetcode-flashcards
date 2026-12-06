@@ -6,8 +6,8 @@ The frameworks and libraries, each with its job. A row marked "Proposed" is not 
 |---|---|---|---|
 | Language | TypeScript | All app code, in the web app and the Sync API | [ADR-0019](../adr/0019-next-js-web-app-next-to-the-hono-api.md), [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md) |
 | Repo layout | One repo: `web/`, `api/` and `shared/` as pnpm workspaces, and `content/` | Keeps the web app and the API apart, with shared types | [ADR-0014](../adr/0014-one-repo-with-pnpm-workspaces.md) |
-| Content format | Markdown with YAML front matter, and YAML list files | Problem cards, pattern pages and lists in `content/` | [ADR-0001](../adr/0001-card-content-as-markdown-in-the-repo.md) |
-| Content reader | `gray-matter` and `zod`, in the web app | Reads `content/` on the server, and fails the build on a file that breaks the format | Proposed |
+| Content format | Markdown with YAML front matter, and YAML list files | Problem cards, pattern pages and lists in `content/` | [ADR-0001](../adr/0001-card-content-as-markdown-in-the-repo.md), [ADR-0021](../adr/0021-one-yaml-file-per-list.md) |
+| Content reader | `gray-matter` and `zod`, in the web app | Reads `content/` on the server, and fails the build on a file that breaks the format | [ADR-0021](../adr/0021-one-yaml-file-per-list.md) |
 | Web framework | Next.js, App Router, React | All pages and the session state | [ADR-0019](../adr/0019-next-js-web-app-next-to-the-hono-api.md) |
 | Home screen | The Next.js `app/manifest.ts` | The icon and the full screen mode on the home screen | Proposed |
 | Scheduler | `ts-fsrs` | Calculates the next due date of each card | [ADR-0002](../adr/0002-fsrs-schedules-the-reviews.md) |
