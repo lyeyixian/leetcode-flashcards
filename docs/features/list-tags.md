@@ -36,3 +36,4 @@ List tags show which lists a problem is on. A tag is on the front of each card, 
 
 - **List tags are their own feature.** You chose this on 26 Nov 2026.
 - **The tags are on the front.** You agreed to this on 26 Nov 2026. A list name does not give away the pattern.
+- **Tags show only your companies.** You agreed on 6 Dec 2026 that a company not in your company list has no tag, so a removed company loses its tag.
