@@ -25,3 +25,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0019](0019-next-js-web-app-next-to-the-hono-api.md) | A Next.js web app next to the Hono API | Accepted |
 | [0020](0020-daily-backups-on-the-same-disk.md) | Daily backups on the same disk | Accepted |
 | [0021](0021-one-yaml-file-per-list.md) | One YAML file per list | Accepted |
+| [0022](0022-the-last-setting-change-to-arrive-wins.md) | The last setting change to arrive wins | Accepted |

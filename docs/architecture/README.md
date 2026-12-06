@@ -82,7 +82,7 @@ flowchart TB
 | Sync API | Hono on Node.js, TypeScript | Adds new log entries, returns the log and the synced state, and serves the API docs at `/api/docs`. It accepts only requests from the owner. See [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md), [ADR-0010](../adr/0010-the-api-trusts-the-tailscale-identity-of-the-owner.md) and [ADR-0015](../adr/0015-hono-for-the-sync-api.md). |
 | Progress database | One SQLite file, through Drizzle ORM | Holds the rating log and the synced state of all devices. See [ADR-0017](../adr/0017-drizzle-orm-on-better-sqlite3.md). |
 
-The synced state is the settings, the company list in its order, and the ticks on the desk list. Each item keeps only its latest value, and the newest change wins. This split is a proposal.
+The synced state is the settings, the company list in its order, and the ticks on the desk list. Each item keeps one value, and the change that reaches the Sync API last wins. See [ADR-0022](../adr/0022-the-last-setting-change-to-arrive-wins.md).
 
 Tailscale Serve sends `/api` to the Sync API and each other path to the web app, on one address. The browser calls the Sync API directly, so each API request carries the `Tailscale-User-Login` header. This routing is a proposal.
 
