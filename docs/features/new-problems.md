@@ -61,13 +61,17 @@ New problems are cards for LeetCode problems that you did not attempt yet. They 
 - **When** I tap `New problem`
 - **Then** I see the message `You finished every list`
 
+### 9. A new problem does not use up my new cards
+
+- **Given** I set `New cards a day` to 5
+- **When** I tap `New problem`
+- **Then** I see the new problem at once
+- **And** I still get 5 new cards the next day
+
 ## Assumptions
 
 - The cards for all list problems are written in one load before you use them, a few hundred in all. A new problem shows the next card from that set.
 - Company lists change over time. A new load before your interviews can bring them up to date.
-- Random LeetCode problems after the lists are not in this version. Criterion 8 is my proposal for that point.
-- A new problem that you ask for shows at once and is not part of the 5 new cards a day.
-- The label `Finish today's cards first` is my proposal.
 
 ## Decisions
 
@@ -77,3 +81,6 @@ New problems are cards for LeetCode problems that you did not attempt yet. They 
 - **Daily is a choice, off by default.** You asked on 20 Nov 2026 to choose if one comes each day, and agreed on 26 Nov 2026 that it starts off.
 - **The labels `New problem`, `new`, `Daily new problem` and `You finished every list`.** You agreed to these on 26 Nov 2026.
 - **A problem on two company lists comes one time.** You agreed on 26 Nov 2026 that it comes from the company that is higher in your list.
+- **No random problems in this version.** You agreed on 6 Dec 2026 that `New problem` shows `You finished every list` when all the lists are done.
+- **A new problem is outside the new cards a day.** You agreed to this on 6 Dec 2026.
+- **The label `Finish today's cards first`.** You agreed to this on 6 Dec 2026.
