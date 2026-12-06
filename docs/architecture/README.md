@@ -91,3 +91,8 @@ The Sync API serves the web app files as well as the API. This is a proposal. A 
 - The progress data. The repo is public, so the ratings live only in the progress database and on each device.
 - The Tailscale login of the owner. The `OWNER_LOGIN` setting holds it on the home server.
 
+
+## Later steps
+
+1. Version 1: the site in the feature spec, on the home server, with the default FSRS weights.
+2. A weekly job in the Sync API fits the FSRS weights to the rating log with `@open-spaced-repetition/binding`, after about 1,000 reviews. See [ADR-0013](../adr/0013-tune-the-fsrs-weights-after-version-1.md).
