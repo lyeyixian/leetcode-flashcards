@@ -14,7 +14,7 @@ The frameworks and libraries, each with its job. A row marked "Proposed" is not 
 | Offline and install | `vite-plugin-pwa` (Workbox) | The service worker cache and the home screen manifest | Proposed |
 | Scheduler | `ts-fsrs` | Calculates the next due date of each card | [ADR-0002](../adr/0002-fsrs-schedules-the-reviews.md) |
 | Device store | IndexedDB, through Dexie | The rating log and the settings on one device | [ADR-0004](../adr/0004-progress-is-a-log-of-every-rating.md) |
-| API framework | Hono on Node.js | The sync routes, and the web app files | Proposed |
+| API framework | Hono on Node.js, with the `hc` typed client | The sync routes, and typed calls from the web app | [ADR-0015](../adr/0015-hono-for-the-sync-api.md) |
 | Progress database | SQLite, one file, through `better-sqlite3` | The rating log and the settings of all devices | [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md) |
 | Unit tests | Vitest | The scheduler, the log merge, the content parser and the API routes | Proposed |
 | End-to-end tests | Playwright, iPhone viewport | A practice session, offline and online | Proposed |

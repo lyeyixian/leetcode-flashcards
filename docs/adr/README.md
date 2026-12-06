@@ -18,3 +18,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0012](0012-back-up-on-the-server-and-rebuild-from-a-device.md) | Back up on the server and rebuild from a device | Accepted |
 | [0013](0013-tune-the-fsrs-weights-after-version-1.md) | Tune the FSRS weights after version 1 | Accepted |
 | [0014](0014-one-repo-with-pnpm-workspaces.md) | One repo with pnpm workspaces | Accepted |
+| [0015](0015-hono-for-the-sync-api.md) | Hono for the Sync API | Accepted |
