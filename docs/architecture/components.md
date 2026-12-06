@@ -4,7 +4,7 @@ This page shows what happens in the main flows, and how the web app works out th
 
 ## How the web app works out the cards of a day
 
-The web app calculates each list below from the card content, the rating log and the synced state. No list is stored, so two devices with the same log show the same cards. These rules are a proposal.
+The web app gets the rating log and the synced state from the Sync API, and calculates each list below in the browser from those and the card content. No list is stored, so two devices show the same cards. These rules are a proposal.
 
 - A day ends at midnight on the clock of the device. Each log entry keeps its time with the UTC offset of the device.
 - Due cards: each card whose FSRS due time is before the end of today. A due card stays due until it gets a rating.
@@ -16,33 +16,30 @@ The web app calculates each list below from the card content, the rating log and
 
 ## Sequence: rate a card
 
-What happens when the person rates a card, with or without a signal?
+What happens when the person rates a card, and what if the request fails?
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor User as Yi Xian
-    participant App as Web app
-    participant Local as Device store
+    participant Browser as Browser
     participant TS as Tailscale Serve
     participant API as Sync API
 
-    User->>App: taps a rating
-    App->>Local: adds a log entry, not synced
-    App-->>User: shows the next card
-    App->>TS: sends the entries that are not synced
+    User->>Browser: taps a rating
+    Browser->>Browser: calculates the next due time, shows the next card
+    Browser->>TS: sends the entry, and each entry in the retry queue
     alt no signal, or Tailscale is off
-        App->>App: keeps the entries, tries again later
+        Browser->>Browser: keeps the entries in the retry queue
     else the request reaches the home server
         TS->>API: forwards with Tailscale-User-Login
         alt the login is not OWNER_LOGIN
-            API-->>App: 403
-            App->>App: keeps the entries, shows a sync error
+            API-->>Browser: 403
+            Browser->>Browser: keeps the entries, shows an error
         else the login is OWNER_LOGIN
-            API->>API: adds the entries it does not have
-            API-->>App: entries from the other devices
-            App->>Local: marks the sent entries as synced, adds the new entries
-            App->>App: calculates the state of each card again
+            API->>API: adds each entry it does not have
+            API-->>Browser: done
+            Browser->>Browser: empties the retry queue
         end
     end
 ```

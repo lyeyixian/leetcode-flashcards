@@ -1,6 +1,6 @@
 # ADR-0003: React with Vite and TypeScript
 
-**Status:** Accepted (2026-11-23)
+**Status:** Superseded by [ADR-0019](0019-next-js-web-app-next-to-the-hono-api.md) (2026-12-06)
 
 ## Context
 

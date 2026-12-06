@@ -10,24 +10,24 @@ On which machine does each part run, and what connects the machines?
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"system-ui, sans-serif","fontSize":"14px","lineColor":"#8b949e","clusterBkg":"#161b22","clusterBorder":"#30363d","edgeLabelBackground":"#0d1117","primaryTextColor":"#e6edf3","titleColor":"#e6edf3"},"flowchart":{"curve":"linear","nodeSpacing":40,"rankSpacing":50}}}%%
 flowchart TB
     subgraph phone["iPhone, device"]
-        app["<b>Web app</b><br/>[Container: React, Vite]<br/><small>All pages, works offline</small>"]:::container
-        local[("<b>Device store</b><br/>[Container: IndexedDB]<br/><small>Rating log of this device</small>")]:::store
+        browser["<b>Browser</b><br/>[Container: Safari]<br/><small>Pages and retry queue</small>"]:::container
     end
 
     subgraph tailnet["Tailnet, network"]
-            ts["<b>Tailscale Serve</b><br/>[External: Tailscale]<br/><small>HTTPS, owner identity</small>"]:::external
+        ts["<b>Tailscale Serve</b><br/>[External: Tailscale]<br/><small>HTTPS, owner identity</small>"]:::external
     end
 
     subgraph server["Home server, server"]
         subgraph docker["Docker Compose, runtime"]
-            api["<b>Sync API</b><br/>[Container: TypeScript]<br/><small>Stores and returns entries</small>"]:::container
+            web["<b>Web app</b><br/>[Container: Next.js]<br/><small>Renders all pages</small>"]:::container
+            api["<b>Sync API</b><br/>[Container: Hono]<br/><small>Rating log, synced state</small>"]:::container
         end
         db[("<b>Progress database</b><br/>[Container: SQLite]<br/><small>Rating log of all devices</small>")]:::store
     end
 
-    app -- "reads, writes" --> local
-    app -- "HTTPS" --> ts
-    ts -- "HTTP, 127.0.0.1" --> api
+    browser -- "HTTPS" --> ts
+    ts -- "pages, 127.0.0.1" --> web
+    ts -- "/api, 127.0.0.1" --> api
     api -- "reads, writes" --> db
 
     classDef person fill:#1f6feb,stroke:#58a6ff,color:#ffffff,rx:8,ry:8
@@ -40,9 +40,9 @@ flowchart TB
 
 | Node | Runs | Holds |
 |---|---|---|
-| iPhone | Safari and the home screen app, with the Tailscale app | The web app files in the service worker cache, and the device store |
+| iPhone | Safari and the home screen app, with the Tailscale app | The retry queue in `localStorage` |
 | Tailnet | Tailscale Serve, with one service and one `ts.net` address for this site | The HTTPS certificate |
-| Home server | Ubuntu with Docker Compose. The Sync API is one Compose project, bound to `127.0.0.1` | The progress database file on a Docker volume |
+| Home server | Ubuntu with Docker Compose. The web app and the Sync API are two containers in one Compose project, each bound to `127.0.0.1` | The progress database file on a Docker volume, and the daily backups |
 
 The laptop is a second device with the same parts as the iPhone.
 
@@ -57,21 +57,19 @@ sequenceDiagram
     participant GH as GitHub Actions
     participant GHCR as GHCR
     participant Server as Home server
-    participant App as Web app
 
     Owner->>GH: merges a pull request to main
-    GH->>GH: runs the checks and builds the image
+    GH->>GH: runs the checks and builds the two images
     alt the checks or the build fail
         GH-->>Owner: shows the failed run
     else the build works
-        GH->>GHCR: pushes the image, tags latest and the SHA
+        GH->>GHCR: pushes the images, tags latest and the SHA
         Server->>GHCR: pulls latest, on the 15 minute timer
-        alt the image did not change
+        alt no image changed
             GHCR-->>Server: no new image
         else a new image
-            GHCR-->>Server: the new image
-            Server->>Server: restarts the Sync API container
-            App->>Server: gets the new files when opened with Tailscale on
+            GHCR-->>Server: the new images
+            Server->>Server: runs the migrations, restarts the containers
         end
     end
 ```
@@ -80,10 +78,10 @@ sequenceDiagram
 
 | Setting | Where it is set | Purpose |
 |---|---|---|
-| `OWNER_LOGIN` | The Compose environment on the home server | The Tailscale login that the Sync API accepts |
-| `DATABASE_PATH` | The Compose environment on the home server | The path of the SQLite file inside the container (Proposed) |
+| `OWNER_LOGIN` | The Compose environment of the Sync API | The Tailscale login that the Sync API accepts |
+| `DATABASE_PATH` | The Compose environment of the Sync API | The path of the SQLite file inside the container (Proposed) |
 | `IMAGE_TAG` | The Compose file on the home server | The image tag to run. `latest`, or a commit SHA to roll back (Proposed) |
-| `PORT` | The Compose environment on the home server | The port on `127.0.0.1` that Tailscale Serve forwards to (Proposed) |
+| `API_PORT`, `WEB_PORT` | The Compose file on the home server | The ports on `127.0.0.1` that Tailscale Serve forwards to (Proposed) |
 
 ## One-time setup
 
@@ -91,7 +89,7 @@ These steps prepare the home server. They are a proposal until the first release
 
 1. Make a Compose project for the site on the home server, with a volume for the progress database.
 2. Set `OWNER_LOGIN` to the Tailscale login of the owner.
-3. Bind the Sync API to `127.0.0.1` on a free port.
-4. Add a Tailscale Serve service for the site that forwards HTTPS to that port.
-5. Add the systemd timer that pulls the image every 15 minutes.
-6. Add the systemd timer that copies the SQLite file to the backup folder each day, and keeps 14 copies. See [ADR-0012](../adr/0012-back-up-on-the-server-and-rebuild-from-a-device.md).
+3. Bind the web app and the Sync API to `127.0.0.1`, each on a free port.
+4. Add a Tailscale Serve service for the site. Send `/api` to the Sync API port and `/` to the web app port.
+5. Add the systemd timer that pulls the images every 15 minutes.
+6. Add the systemd timer for the daily backup of the SQLite file. See [ADR-0012](../adr/0012-back-up-on-the-server-and-rebuild-from-a-device.md).

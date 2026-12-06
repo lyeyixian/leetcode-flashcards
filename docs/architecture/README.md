@@ -5,7 +5,7 @@ These pages show how the LeetCode flashcards site is built. They describe versio
 | Page | What it shows |
 |---|---|
 | This page | C4 level 1 and 2: the system and its containers |
-| [Components](components.md) | The main flows: rate a card, and sync |
+| [Components](components.md) | How the cards of a day are worked out, and the rating flow |
 | [Deployment](deployment.md) | Where each part runs, how a release reaches the home server, and the settings |
 | [Stack](stack.md) | The frameworks and libraries, each with its job |
 
@@ -50,20 +50,20 @@ flowchart TB
     user(["<b>Yi Xian</b><br/>[Person]<br/><small>Practises on the commute</small>"]):::person
 
     subgraph system["LeetCode flashcards"]
-        content[("<b>Card content</b><br/>[Container: Markdown]<br/><small>Cards and pattern pages</small>")]:::store
-        app["<b>Web app</b><br/>[Container: React, Vite]<br/><small>All pages, works offline</small>"]:::container
-        local[("<b>Device store</b><br/>[Container: IndexedDB]<br/><small>Rating log of this device</small>")]:::store
-        api["<b>Sync API</b><br/>[Container: TypeScript]<br/><small>Stores and returns entries</small>"]:::container
+        browser["<b>Browser</b><br/>[Container: Safari]<br/><small>Pages and retry queue</small>"]:::container
+        web["<b>Web app</b><br/>[Container: Next.js]<br/><small>Renders all pages</small>"]:::container
+        content[("<b>Card content</b><br/>[Container: Markdown]<br/><small>Cards, patterns, lists</small>")]:::store
+        api["<b>Sync API</b><br/>[Container: Hono]<br/><small>Rating log, synced state</small>"]:::container
         db[("<b>Progress database</b><br/>[Container: SQLite]<br/><small>Rating log of all devices</small>")]:::store
     end
 
     ts["<b>Tailscale Serve</b><br/>[External: Tailscale]<br/><small>HTTPS, owner identity</small>"]:::external
 
-    user -- "taps" --> app
-    content -. "built into" .-> app
-    app -- "reads, writes" --> local
-    app -- "syncs, HTTPS" --> ts
-    ts -- "forwards, HTTP" --> api
+    user -- "taps" --> browser
+    browser -- "HTTPS" --> ts
+    ts -- "pages, HTTP" --> web
+    ts -- "/api, HTTP" --> api
+    content -. "read by" .-> web
     api -- "reads, writes" --> db
 
     classDef person fill:#1f6feb,stroke:#58a6ff,color:#ffffff,rx:8,ry:8
@@ -76,21 +76,20 @@ flowchart TB
 
 | Container | Technology | Job |
 |---|---|---|
-| Card content | Markdown and YAML files in `content/` | Holds the problem cards, the pattern pages, and the lists. A list file gives the problems of Blind 75, a NeetCode list or one company, in order. One more file names all the companies on LeetCode, for `Add company`. The list files are a proposal. The build turns all of it into data for the web app. See [ADR-0001](../adr/0001-card-content-as-markdown-in-the-repo.md). |
-| Web app | React, TypeScript, Vite | Shows all pages, runs the practice session and the pattern quiz, and schedules each card. It runs in the browser of the iPhone and works with no signal. See [ADR-0003](../adr/0003-react-with-vite-and-typescript.md). |
-| Device store | IndexedDB in the browser | Holds the rating log and the synced state on one device, and marks each entry that is not synced yet. See [ADR-0004](../adr/0004-progress-is-a-log-of-every-rating.md). |
-| Sync API | Hono on Node.js, TypeScript | Adds the new log entries of a device, and returns the entries that the device does not have. It also serves the built files of the web app. It accepts only requests from the owner. See [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md) and [ADR-0010](../adr/0010-the-api-trusts-the-tailscale-identity-of-the-owner.md). |
-| Progress database | One SQLite file | Holds the rating log and the synced state of all devices. |
+| Browser | Safari on the iPhone, or a laptop browser | Shows the pages, sends each rating to the Sync API, and keeps a rating that failed to send in a retry queue in `localStorage`. See [ADR-0018](../adr/0018-the-server-holds-the-progress-with-a-retry-queue.md). |
+| Web app | Next.js with the App Router, TypeScript | Renders all pages, and runs the practice session, the pattern quiz and the scheduling in the browser. See [ADR-0019](../adr/0019-next-js-web-app-next-to-the-hono-api.md). |
+| Card content | Markdown and YAML files in `content/` | Holds the problem cards, the pattern pages and the lists. A list file gives the problems of Blind 75, a NeetCode list or one company, in order. One more file names all the companies on LeetCode, for `Add company`. The list files are a proposal. See [ADR-0001](../adr/0001-card-content-as-markdown-in-the-repo.md). |
+| Sync API | Hono on Node.js, TypeScript | Adds new log entries, returns the log and the synced state, and serves the API docs at `/api/docs`. It accepts only requests from the owner. See [ADR-0008](../adr/0008-a-small-sync-api-with-sqlite-on-the-home-server.md), [ADR-0010](../adr/0010-the-api-trusts-the-tailscale-identity-of-the-owner.md) and [ADR-0015](../adr/0015-hono-for-the-sync-api.md). |
+| Progress database | One SQLite file, through Drizzle ORM | Holds the rating log and the synced state of all devices. See [ADR-0017](../adr/0017-drizzle-orm-on-better-sqlite3.md). |
 
 The synced state is the settings, the company list in its order, and the ticks on the desk list. Each item keeps only its latest value, and the newest change wins. This split is a proposal.
 
-The Sync API serves the web app files as well as the API. This is a proposal. A second container for the static files is the alternative.
+Tailscale Serve sends `/api` to the Sync API and each other path to the web app, on one address. The browser calls the Sync API directly, so each API request carries the `Tailscale-User-Login` header. This routing is a proposal.
 
 ## What stays out of this repo
 
-- The progress data. The repo is public, so the ratings live only in the progress database and on each device.
+- The progress data. The repo is public, so the ratings live only in the progress database.
 - The Tailscale login of the owner. The `OWNER_LOGIN` setting holds it on the home server.
-
 
 ## Later steps
 
