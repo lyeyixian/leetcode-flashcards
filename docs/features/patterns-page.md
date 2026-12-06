@@ -49,14 +49,22 @@ The patterns page lists all the patterns. Each pattern has its own page with how
 - **Then** I see the sections that have content
 - **And** Problems shows `No problems yet`
 
+### 7. Only problems I attempted
+
+- **Given** I got a new problem card of a pattern
+- **When** I look at Problems on the page of that pattern
+- **Then** I do not see that new problem
+- **And** I see only the problems that I attempted
+
 ## Assumptions
 
-- The 17 patterns follow your practice folder order. Sliding window is number 3.
 - Bit manipulation has almost no notes today, so its page is short.
-- The label `No problems yet` is my proposal.
 
 ## Decisions
 
 - **Recognise it comes before the templates.** You agreed to this on 20 Nov 2026. The goal is to name the pattern in 2 minutes.
 - **Template names, not letters.** You said on 20 Nov 2026 that you will not remember A, B or C and will not say them to an interviewer.
 - **Each template keeps its order in words above the code.** You agreed to this on 20 Nov 2026, because many past misses were order mistakes.
+- **The patterns follow your practice folder order.** You agreed to this on 6 Dec 2026. Sliding window is number 3.
+- **Problem counts, cards with all steps open, and `No problems yet`.** You agreed to criteria 1, 5 and 6 on 6 Dec 2026.
+- **Only problems you attempted.** You chose on 6 Dec 2026 to keep new problems off the pattern pages.
