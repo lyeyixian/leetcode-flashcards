@@ -19,3 +19,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0013](0013-tune-the-fsrs-weights-after-version-1.md) | Tune the FSRS weights after version 1 | Accepted |
 | [0014](0014-one-repo-with-pnpm-workspaces.md) | One repo with pnpm workspaces | Accepted |
 | [0015](0015-hono-for-the-sync-api.md) | Hono for the Sync API | Accepted |
+| [0016](0016-openapi-docs-from-zod-schemas-with-the-hc-client.md) | OpenAPI docs from Zod schemas, with the hc client | Accepted |
