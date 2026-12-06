@@ -44,8 +44,8 @@ The pattern decision tree is a set of yes or no questions about a problem. Each 
 ## Assumptions
 
 - Each card holds the right path through the tree for its problem, so the site can show the first wrong answer.
-- The labels `Yes`, `No` and `Back` are my proposal.
 
 ## Decisions
 
 - **The tree is on the patterns page and on each card.** You asked for it on 20 Nov 2026 from the research.
+- **The labels `Yes`, `No` and `Back`.** You agreed to these on 6 Dec 2026.
