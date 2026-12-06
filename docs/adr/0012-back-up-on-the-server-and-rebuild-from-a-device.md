@@ -1,6 +1,6 @@
 # ADR-0012: Back up on the server and rebuild from a device
 
-**Status:** Accepted (2026-12-06)
+**Status:** Superseded by [ADR-0020](0020-daily-backups-on-the-same-disk.md) (2026-12-06)
 
 ## Context
 

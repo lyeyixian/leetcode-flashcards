@@ -15,7 +15,7 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0009](0009-reach-the-home-server-through-tailscale-serve.md) | Reach the home server through Tailscale Serve | Accepted |
 | [0010](0010-the-api-trusts-the-tailscale-identity-of-the-owner.md) | The API trusts the Tailscale identity of the owner | Accepted |
 | [0011](0011-release-an-image-on-ghcr-that-the-home-server-pulls.md) | Release an image on GHCR that the home server pulls | Accepted |
-| [0012](0012-back-up-on-the-server-and-rebuild-from-a-device.md) | Back up on the server and rebuild from a device | Accepted |
+| [0012](0012-back-up-on-the-server-and-rebuild-from-a-device.md) | Back up on the server and rebuild from a device | Superseded by [0020](0020-daily-backups-on-the-same-disk.md) |
 | [0013](0013-tune-the-fsrs-weights-after-version-1.md) | Tune the FSRS weights after version 1 | Accepted |
 | [0014](0014-one-repo-with-pnpm-workspaces.md) | One repo with pnpm workspaces | Accepted |
 | [0015](0015-hono-for-the-sync-api.md) | Hono for the Sync API | Accepted |
@@ -23,3 +23,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0017](0017-drizzle-orm-on-better-sqlite3.md) | Drizzle ORM on better-sqlite3 | Accepted |
 | [0018](0018-the-server-holds-the-progress-with-a-retry-queue.md) | The server holds the progress, with a retry queue | Accepted |
 | [0019](0019-next-js-web-app-next-to-the-hono-api.md) | A Next.js web app next to the Hono API | Accepted |
+| [0020](0020-daily-backups-on-the-same-disk.md) | Daily backups on the same disk | Accepted |
