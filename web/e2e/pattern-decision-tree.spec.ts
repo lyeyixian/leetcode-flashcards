@@ -16,7 +16,7 @@ test.describe("pattern-decision-tree", () => {
   test("pattern-decision-tree 1: See the full tree", async ({ page }) => {
     await page.goto("/patterns");
     await page.getByRole("link", { name: "Decision tree" }).click();
-    const tree = page.getByRole("list", { name: "Decision tree" });
+    const tree = page.getByRole("region", { name: "Decision tree" });
     await expect(tree.locator(".question")).toHaveText([
       "Contiguous subarray?",
       "Two indexes that move toward each other?",

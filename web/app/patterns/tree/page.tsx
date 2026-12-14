@@ -1,91 +1,69 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { TreeChart } from "@/components/TreeChart";
 import { getContent } from "@/lib/content";
-import type { DecisionTree, Pattern } from "@/lib/content/types";
+import { layoutTree } from "@/lib/treeLayout";
 
 export const metadata = { title: "Decision tree" };
 
-/**
- * Draws the tree with the No branch as the trunk, because most questions lead to a
- * pattern on Yes and to the next question on No. Each Yes branch hangs off to the
- * right. A question that two branches share is drawn once, and the second branch links to it.
- */
+const BOX_W = 168;
+const BOX_H = 92;
+const COL = 184;
+const ROW = 140;
+const PAD = 12;
+
 export default function TreePage() {
   const { tree, patterns } = getContent();
-  // The trunk is the chain of No answers from the root. A Yes branch that leads back to it links there.
-  const drawn = new Set<string>();
-  for (let id: string | undefined = tree.root; id; id = tree.questions.find((q) => q.id === id)?.no) {
-    if (drawn.has(id)) break;
-    drawn.add(id);
-  }
-  const trunk = new Set(drawn);
-  drawn.clear();
+  const nodes = layoutTree(tree, (id) => patterns.find((p) => p.id === id)?.name);
+  const left = (x: number) => PAD + x * COL;
+  const top = (depth: number) => PAD + depth * ROW;
+  const width = PAD * 2 + (Math.max(...nodes.map((n) => n.x)) + 1) * COL - (COL - BOX_W);
+  const height = PAD * 2 + (Math.max(...nodes.map((n) => n.depth)) + 1) * ROW - (ROW - BOX_H);
+  const byKey = new Map(nodes.map((n) => [n.key, n]));
+  const root = nodes[0] as (typeof nodes)[number];
+
   return (
     <div>
       <p>
         <Link href="/patterns">Patterns</Link>
       </p>
       <h1>Decision tree</h1>
-      <p>Start at the top. Each Yes leads to the right, and each No leads down.</p>
-      <ul className="tree" aria-label="Decision tree">
-        <Branch id={tree.root} tree={tree} patterns={patterns} drawn={drawn} trunk={trunk} onTrunk />
-      </ul>
+      <p>
+        Start at the top. Yes goes left and No goes right. Drag the chart to see all of it, or zoom out to see its
+        shape.
+      </p>
+      <TreeChart width={width} height={height} rootX={left(root.x) + BOX_W / 2}>
+        <svg width={width} height={height} aria-hidden="true">
+          {nodes.map((n) => {
+            const p = n.parent ? byKey.get(n.parent) : undefined;
+            if (!p) return null;
+            const x1 = left(p.x) + BOX_W / 2;
+            const y1 = top(p.depth) + BOX_H;
+            const x2 = left(n.x) + BOX_W / 2;
+            const y2 = top(n.depth);
+            const mid = (y1 + y2) / 2;
+            return (
+              <path
+                key={n.key}
+                d={`M${x1},${y1} C${x1},${mid} ${x2},${mid} ${x2},${y2}`}
+                className={n.answer === "Yes" ? "edge-yes" : "edge-no"}
+              />
+            );
+          })}
+        </svg>
+        {nodes.map((n) => (
+          <div
+            key={n.key}
+            id={n.kind === "question" ? `q-${n.id}` : undefined}
+            className={`tree-box tree-${n.kind}`}
+            style={{ left: left(n.x), top: top(n.depth), width: BOX_W, height: BOX_H }}
+          >
+            {n.answer && <span className={`answer answer-${n.answer.toLowerCase()}`}>{n.answer}</span>}
+            {n.kind === "question" && <p className="question">{n.text}</p>}
+            {n.kind === "pattern" && <Link href={`/patterns/${n.id}`}>{n.text}</Link>}
+            {n.kind === "link" && <a href={`#q-${n.id}`}>Go to: {n.text}</a>}
+          </div>
+        ))}
+      </TreeChart>
     </div>
-  );
-}
-
-function Branch({
-  id,
-  tree,
-  patterns,
-  drawn,
-  trunk,
-  onTrunk = false,
-  answer,
-}: {
-  id: string;
-  tree: DecisionTree;
-  patterns: Pattern[];
-  drawn: Set<string>;
-  trunk: Set<string>;
-  onTrunk?: boolean;
-  answer?: "Yes" | "No";
-}): ReactNode {
-  const label = answer ? <span className={`answer answer-${answer.toLowerCase()}`}>{answer}</span> : null;
-  const pattern = patterns.find((p) => p.id === id);
-  if (pattern) {
-    return (
-      <li className="tree-leaf">
-        {label}
-        <Link href={`/patterns/${pattern.id}`} className="tree-pattern">
-          {pattern.name}
-        </Link>
-      </li>
-    );
-  }
-  const q = tree.questions.find((x) => x.id === id);
-  if (!q) return null;
-  if (drawn.has(id) || (trunk.has(id) && !onTrunk)) {
-    return (
-      <li className="tree-leaf">
-        {label}
-        <a href={`#q-${id}`} className="tree-ref">
-          Go to: {q.text}
-        </a>
-      </li>
-    );
-  }
-  drawn.add(id);
-  return (
-    <>
-      <li className="tree-node" id={`q-${id}`}>
-        {label}
-        <p className="question">{q.text}</p>
-        <ul className="tree-yes">
-          <Branch id={q.yes} tree={tree} patterns={patterns} drawn={drawn} trunk={trunk} answer="Yes" />
-        </ul>
-      </li>
-      <Branch id={q.no} tree={tree} patterns={patterns} drawn={drawn} trunk={trunk} onTrunk={onTrunk} answer="No" />
-    </>
   );
 }
