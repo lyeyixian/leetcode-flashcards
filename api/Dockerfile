@@ -1,5 +1,5 @@
 # Build from the repo root: docker build -f api/Dockerfile .
-FROM node:22-bookworm-slim AS build
+FROM node:24-bookworm-slim AS build
 RUN corepack enable
 WORKDIR /repo
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -11,11 +11,11 @@ COPY shared shared
 COPY api api
 RUN pnpm --filter @lf/api build
 
-FROM node:22-bookworm-slim AS deps
+FROM node:24-bookworm-slim AS deps
 WORKDIR /app
 RUN npm init -y >/dev/null && npm install --omit=dev better-sqlite3@13.2.0
 
-FROM node:22-bookworm-slim
+FROM node:24-bookworm-slim
 ENV NODE_ENV=production \
     API_HOST=0.0.0.0 \
     API_PORT=8787 \
