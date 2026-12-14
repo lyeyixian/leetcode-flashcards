@@ -1,0 +1,9 @@
+packages:
+  - shared
+  - api
+  - web
+onlyBuiltDependencies:
+  - better-sqlite3
+  - esbuild
+  - sharp
+  - unrs-resolver

@@ -1,0 +1,17 @@
+{
+  "name": "@lf/shared",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "echo no tests"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "1.6.4",
+    "hono": "5.0.3",
+    "zod": "4.6.7"
+  }
+}
