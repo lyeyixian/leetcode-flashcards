@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "OWNER_LOGIN=${OWNER_LOGIN:-dev@example.com} DATABASE_PATH=${DATABASE_PATH:-./dev.db} tsx watch src/server.ts",
-    "build": "tsup src/server.ts --format esm --target node22 --out-dir dist --no-splitting --noExternal @lf/shared",
+    "dev": "OWNER_LOGIN=${OWNER_LOGIN-dev@example.com} DATABASE_PATH=${DATABASE_PATH:-./dev.db} tsx watch src/server.ts",
+    "build": "tsup",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

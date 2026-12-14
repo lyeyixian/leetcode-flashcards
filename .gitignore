@@ -10,3 +10,4 @@ playwright-report/
 .env*
 next-env.d.ts
 .next-e2e/
+.ca-local.crt
