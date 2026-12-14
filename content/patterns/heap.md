@@ -3,6 +3,7 @@ id: heap
 name: Heap and top k
 order: 8
 problems: [1046, 973, 23, 295, 621]
+lookalikes: [stack, binary-search, greedy]
 ---
 
 ## Core idea

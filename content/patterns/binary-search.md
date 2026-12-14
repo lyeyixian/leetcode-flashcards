@@ -3,6 +3,7 @@ id: binary-search
 name: Binary search
 order: 5
 problems: [704, 153, 33, 875, 1011]
+lookalikes: [two-pointers, greedy, arrays-and-hashing]
 ---
 
 ## Core idea

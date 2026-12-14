@@ -1,0 +1,8 @@
+companies:
+  - { id: amazon, name: Amazon }
+  - { id: google, name: Google }
+  - { id: jane-street, name: Jane Street }
+  - { id: meta, name: Meta }
+  - { id: stripe, name: Stripe }
+  - { id: supabase, name: Supabase }
+  - { id: tiktok, name: TikTok }

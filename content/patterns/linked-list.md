@@ -3,6 +3,7 @@ id: linked-list
 name: Linked list
 order: 6
 problems: [206, 19, 142, 143, 448, 287]
+lookalikes: [two-pointers, stack, arrays-and-hashing]
 ---
 
 ## Core idea

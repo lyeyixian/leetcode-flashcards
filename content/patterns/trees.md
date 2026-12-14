@@ -3,6 +3,7 @@ id: trees
 name: Trees
 order: 7
 problems: [104, 543, 236, 98, 102]
+lookalikes: [graphs, backtracking, linked-list]
 ---
 
 ## Core idea

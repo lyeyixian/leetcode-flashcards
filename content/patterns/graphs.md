@@ -3,6 +3,7 @@ id: graphs
 name: Graphs
 order: 10
 problems: [200, 994, 133, 207, 417]
+lookalikes: [trees, advanced-graphs, backtracking]
 ---
 
 ## Core idea

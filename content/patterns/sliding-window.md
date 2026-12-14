@@ -3,6 +3,7 @@ id: sliding-window
 name: Sliding window
 order: 3
 problems: [209, 3, 424, 567]
+lookalikes: [two-pointers, arrays-and-hashing, 1d-dp]
 ---
 
 ## Core idea

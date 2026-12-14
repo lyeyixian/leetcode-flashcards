@@ -3,6 +3,7 @@ id: greedy
 name: Greedy
 order: 12
 problems: [53, 134, 55, 45, 763]
+lookalikes: [1d-dp, intervals, heap]
 ---
 
 ## Core idea
