@@ -33,8 +33,6 @@ You need Node.js 24 or newer and pnpm 10. `.nvmrc` names Node 24, the version th
 
 `pnpm dev` has no Tailscale Serve in front, so the API sets `DEV_LOGIN=dev@example.com`. A request with no Tailscale login then counts as the owner. A production build ignores `DEV_LOGIN`. To see the `403` page, run `DEV_LOGIN= pnpm dev`.
 
-To stop both apps, press Ctrl+C. pnpm 10 then prints one `ELIFECYCLE Command failed.` line, because pnpm 10 always exits with code 130 on Ctrl+C. The apps stopped correctly. To get no error line, run `node scripts/dev.mjs` instead of `pnpm dev`.
-
 The progress of `pnpm dev` is in `api/dev.db`. To start again, delete that file.
 
 ## Checks
