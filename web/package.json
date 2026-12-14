@@ -8,7 +8,9 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test --trace off"
+    "e2e": "playwright test --trace off",
+    "build:e2e": "CONTENT_DIR=../fixtures/content API_DEV_ORIGIN=http://127.0.0.1:8788 NEXT_DIST_DIR=.next-e2e next build",
+    "start:e2e": "NEXT_DIST_DIR=.next-e2e next start -H 127.0.0.1 -p 3100"
   },
   "dependencies": {
     "@lf/shared": "workspace:*",

@@ -110,12 +110,15 @@ describe("planDay", () => {
       got.push(plan.newProblem);
       if (plan.newProblem) entries = [...entries, entry(plan.newProblem, 3, day(14), "new-problem")];
     }
-    // Blind 75 gives 901 and 902 (101 and 201 are attempted). NeetCode 150 gives 903. Google gives 904. 905 has no card.
-    expect(got).toEqual([901, 902, 903, 904, null]);
+    // Blind 75 gives 901 and 902 (101 and 201 are attempted). NeetCode 150 gives 903. Google gives 906 and 904. 905 has no card.
+    expect(got).toEqual([901, 902, 903, 906, 904]);
+    const all = [901, 902, 903, 904, 906].map((n) => entry(n, 3, day(14), "new-problem"));
+    expect(planDay(content, all, settings, day(14)).newProblem).toBeNull();
   });
 
   it("follows the order of the company list", () => {
     const entries = [901, 902, 903].map((n) => entry(n, 3, day(10)));
+    expect(planDay(content, entries, settings, day(14)).newProblem).toBe(906);
     const plan = planDay(content, entries, { ...settings, companies: ["stripe", "google"] }, day(14));
     expect(plan.newProblem).toBe(904);
     const none = planDay(content, entries, { ...settings, companies: [] }, day(14));

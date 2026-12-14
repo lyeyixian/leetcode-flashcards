@@ -9,3 +9,4 @@ playwright-report/
 *.db-*
 .env*
 next-env.d.ts
+.next-e2e/

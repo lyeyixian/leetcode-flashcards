@@ -8,7 +8,7 @@ export type Settings = { newCardsPerDay: number; dailyNewProblem: boolean; compa
 
 export type PlanContent = {
   cards: Card[];
-  patterns: Pattern[];
+  patterns: Pick<Pattern, "id" | "problems">[];
   popularLists: ProblemList[];
   companyLists: Record<string, ProblemList>;
 };
