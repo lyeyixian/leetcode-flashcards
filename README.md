@@ -15,7 +15,7 @@ Mobile flashcards for practising LeetCode patterns on the go, with spaced repeti
 
 ## Run the site on your computer
 
-You need Node.js 22 and pnpm 10.
+You need Node.js 22 or 24 and pnpm 10. `.nvmrc` names Node 22. Node 25 and newer fail, because better-sqlite3 has no prebuilt binary for them, so `pnpm install` stops with an engine error.
 
 1. Install the packages:
 
