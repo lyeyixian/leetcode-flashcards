@@ -3,7 +3,9 @@ packages:
   - api
   - web
 onlyBuiltDependencies:
-  - better-sqlite3
   - esbuild
   - sharp
   - unrs-resolver
+# better-sqlite3 ships a prebuilt binary for each platform, so pnpm skips its build step.
+ignoredBuiltDependencies:
+  - better-sqlite3

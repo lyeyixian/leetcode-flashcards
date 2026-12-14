@@ -17,8 +17,6 @@ Mobile flashcards for practising LeetCode patterns on the go, with spaced repeti
 
 You need Node.js 24 or newer and pnpm 10. `.nvmrc` names Node 24, the version that CI and the images use. ts-fsrs needs Node 24, so `pnpm install` stops with an engine error on an older Node.
 
-On a Mac, `pnpm install` can build better-sqlite3 from source. If it fails at `better-sqlite3: Running install script`, install the Xcode command line tools with `xcode-select --install`, then run `pnpm install` again.
-
 1. Install the packages:
 
    ```sh
