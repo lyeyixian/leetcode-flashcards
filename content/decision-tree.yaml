@@ -1,0 +1,74 @@
+# The pattern decision tree. Each question node has a yes and a no branch.
+# A branch names a question or a pattern. The path from the root to a pattern
+# is the right path for the cards of that pattern. If more than one path leads
+# to a pattern, the card sets tree_path to the answers that fit its problem.
+root: graph
+questions:
+  graph:
+    text: Nodes and edges, or a grid that you move through?
+    yes: weighted
+    no: tree
+  weighted:
+    text: Edge weights or costs to add up?
+    yes: advanced-graphs
+    no: graphs
+  tree:
+    text: A binary tree or a tree of nodes?
+    yes: trees
+    no: list
+  list:
+    text: A linked list of nodes?
+    yes: linked-list
+    no: words
+  words:
+    text: Many words, with prefix or whole word lookups?
+    yes: tries
+    no: ranges
+  ranges:
+    text: Ranges with a start and an end?
+    yes: intervals
+    no: every
+  every:
+    text: Build every combination, subset or path?
+    yes: backtracking
+    no: subproblems
+  subproblems:
+    text: Count the ways or find the best value, from smaller answers of the same problem?
+    yes: two-index
+    no: contiguous
+  two-index:
+    text: The state needs two indexes, such as two strings or a grid?
+    yes: 2d-dp
+    no: 1d-dp
+  contiguous:
+    text: Contiguous subarray or substring?
+    yes: window
+    no: sorted
+  window:
+    text: Grow on the right, and drop the left when one condition breaks?
+    yes: sliding-window
+    no: sorted
+  sorted:
+    text: Sorted input, or an answer that you can test with yes or no over a range?
+    yes: binary-search
+    no: top-k
+  top-k:
+    text: The k largest or smallest, or the median as values arrive?
+    yes: heap
+    no: next-greater
+  next-greater:
+    text: The next greater or smaller element, or pairs that match like brackets?
+    yes: stack
+    no: both-ends
+  both-ends:
+    text: Two indexes that move toward each other, or in place over an array?
+    yes: two-pointers
+    no: local-best
+  local-best:
+    text: A local best choice at each step that you never undo?
+    yes: greedy
+    no: bits
+  bits:
+    text: XOR, bit masks or powers of two?
+    yes: bit-manipulation
+    no: arrays-and-hashing

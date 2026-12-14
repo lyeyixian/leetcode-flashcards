@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up the LeetCode flashcards progress database
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/leetcode-flashcards/backup.sh

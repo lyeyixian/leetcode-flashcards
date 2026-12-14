@@ -1,0 +1,14 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!**/drizzle/meta", "!content", "!fixtures/content", "!**/*.md"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "suspicious": { "noArrayIndexKey": "off" }
+    }
+  },
+  "css": { "parser": { "tailwindDirectives": false } },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } }
+}

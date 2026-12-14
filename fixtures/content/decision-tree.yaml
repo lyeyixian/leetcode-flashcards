@@ -1,0 +1,18 @@
+root: contiguous
+questions:
+  contiguous:
+    text: Contiguous subarray?
+    yes: sliding-window
+    no: pairs
+  pairs:
+    text: Two indexes that move toward each other?
+    yes: two-pointers
+    no: brackets
+  brackets:
+    text: Pairs that match like brackets?
+    yes: stack
+    no: bits
+  bits:
+    text: XOR or bit masks?
+    yes: bit-manipulation
+    no: arrays-and-hashing

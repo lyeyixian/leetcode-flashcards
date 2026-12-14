@@ -82,10 +82,11 @@ sequenceDiagram
 | `DATABASE_PATH` | The Compose environment of the Sync API | The path of the SQLite file inside the container (Proposed) |
 | `IMAGE_TAG` | The Compose file on the home server | The image tag to run. `latest`, or a commit SHA to roll back (Proposed) |
 | `API_PORT`, `WEB_PORT` | The Compose file on the home server | The ports on `127.0.0.1` that Tailscale Serve forwards to (Proposed) |
+| `TEST_MODE` | The browser tests only | Gives each value of the `x-test-db` header its own in-memory database. Never set it on the home server |
 
 ## One-time setup
 
-These steps prepare the home server. They are a proposal until the first release.
+These steps prepare the home server. They are a proposal until the first release. The commands are in [deploy/README.md](../../deploy/README.md).
 
 1. Make a Compose project for the site on the home server, with a volume for the progress database.
 2. Set `OWNER_LOGIN` to the Tailscale login of the owner.

@@ -1,8 +1,9 @@
 ---
 id: two-pointers
 name: Two pointers
-order: 1
+order: 2
 problems: [167, 11, 125, 15]
+lookalikes: [sliding-window, binary-search, arrays-and-hashing]
 ---
 
 ## Core idea

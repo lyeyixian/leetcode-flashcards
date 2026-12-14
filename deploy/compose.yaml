@@ -1,0 +1,25 @@
+# The Compose project on the home server. See deploy/README.md.
+name: leetcode-flashcards
+
+services:
+  api:
+    image: ghcr.io/lyeyixian/leetcode-flashcards-api:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      OWNER_LOGIN: ${OWNER_LOGIN:?Set OWNER_LOGIN to your Tailscale login}
+      DATABASE_PATH: /data/progress.db
+    volumes:
+      - progress:/data
+    # Bind to 127.0.0.1 only, so each request comes through Tailscale Serve (ADR-0010).
+    ports:
+      - "127.0.0.1:${API_PORT:-8787}:8787"
+
+  web:
+    image: ghcr.io/lyeyixian/leetcode-flashcards-web:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+
+volumes:
+  progress:
+    name: leetcode-flashcards-progress

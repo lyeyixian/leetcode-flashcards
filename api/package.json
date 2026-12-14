@@ -1,0 +1,31 @@
+{
+  "name": "@lf/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "OWNER_LOGIN=${OWNER_LOGIN:-dev@example.com} DEV_LOGIN=${DEV_LOGIN-dev@example.com} DATABASE_PATH=${DATABASE_PATH:-./dev.db} tsx watch src/server.ts",
+    "build": "tsup",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.12",
+    "@hono/zod-openapi": "1.6.4",
+    "@lf/shared": "workspace:*",
+    "@scalar/hono-api-reference": "0.12.31",
+    "better-sqlite3": "13.2.0",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.19.0",
+    "drizzle-kit": "0.31.11",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.0",
+    "vitest": "5.1.2"
+  }
+}

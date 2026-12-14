@@ -3,6 +3,7 @@ id: stack
 name: Stack and monotonic stack
 order: 4
 problems: [20, 155, 739, 503, 402, 853]
+lookalikes: [heap, linked-list, two-pointers]
 ---
 
 ## Core idea
