@@ -11,3 +11,6 @@ playwright-report/
 next-env.d.ts
 .next-e2e/
 .ca-local.crt
+
+# Next.js writes this file on each `next dev`.
+web/AGENTS.md

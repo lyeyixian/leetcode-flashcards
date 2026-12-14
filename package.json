@@ -6,7 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "pnpm -r --parallel dev",
+    "dev": "node scripts/dev.mjs",
     "build": "pnpm -r build",
     "lint": "biome check .",
     "format": "biome check --write .",

@@ -35,6 +35,14 @@ if (process.env.TEST_MODE === "1") {
 }
 
 const app = createApp({ ownerLogin, devLogin, dbFor });
-serve({ fetch: app.fetch, port, hostname }, (info) => {
+const server = serve({ fetch: app.fetch, port, hostname }, (info) => {
   console.log(`Sync API on http://${info.address}:${info.port}`);
 });
+
+// Stop at once on Ctrl+C or a stop signal, so `pnpm dev` and `docker stop` do not wait.
+for (const signal of ["SIGINT", "SIGTERM"] as const) {
+  process.on(signal, () => {
+    server.close();
+    process.exit(0);
+  });
+}
