@@ -8,6 +8,10 @@ if (!ownerLogin) {
   console.error("OWNER_LOGIN is not set. The API refuses all requests.");
 }
 
+// DEV_LOGIN lets `pnpm dev` work with no Tailscale Serve. A production build never reads it.
+const devLogin = process.env.NODE_ENV === "production" ? undefined : process.env.DEV_LOGIN || undefined;
+if (devLogin) console.warn(`DEV_LOGIN is on. A request with no Tailscale login counts as ${devLogin}.`);
+
 const port = Number(process.env.API_PORT ?? 8787);
 const hostname = process.env.API_HOST ?? "127.0.0.1";
 
@@ -30,7 +34,7 @@ if (process.env.TEST_MODE === "1") {
   dbFor = () => db;
 }
 
-const app = createApp({ ownerLogin, dbFor });
+const app = createApp({ ownerLogin, devLogin, dbFor });
 serve({ fetch: app.fetch, port, hostname }, (info) => {
   console.log(`Sync API on http://${info.address}:${info.port}`);
 });

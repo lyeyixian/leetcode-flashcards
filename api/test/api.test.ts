@@ -52,6 +52,18 @@ describe("owner check", () => {
   });
 });
 
+describe("DEV_LOGIN", () => {
+  it("lets a request with no header in as the dev login", async () => {
+    const dev = createApp({ ownerLogin: OWNER, devLogin: OWNER, dbFor: () => db });
+    expect((await dev.request("/api/state")).status).toBe(200);
+  });
+
+  it("still refuses a header with a different login", async () => {
+    const dev = createApp({ ownerLogin: OWNER, devLogin: OWNER, dbFor: () => db });
+    expect((await dev.request("/api/state", { headers: { [OWNER_HEADER]: "x@example.com" } })).status).toBe(403);
+  });
+});
+
 describe("GET /state", () => {
   it("returns an empty log and no settings at first", async () => {
     const res = await req("/state");

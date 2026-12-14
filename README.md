@@ -31,7 +31,9 @@ You need Node.js 24 or newer and pnpm 10. `.nvmrc` names Node 24, the version th
 
 3. Open <http://localhost:3000>.
 
-In development, the API accepts the login `dev@example.com`. The browser does not send a Tailscale login, so add the header `Tailscale-User-Login: dev@example.com` with a browser extension, or set `OWNER_LOGIN` to an empty value to see the `403` page.
+`pnpm dev` has no Tailscale Serve in front, so the API sets `DEV_LOGIN=dev@example.com`. A request with no Tailscale login then counts as the owner. A production build ignores `DEV_LOGIN`. To see the `403` page, run `DEV_LOGIN= pnpm dev`.
+
+The progress of `pnpm dev` is in `api/dev.db`. To start again, delete that file.
 
 ## Checks
 

@@ -9,6 +9,11 @@ import { entries, settings } from "./db/schema";
 export type AppOptions = {
   /** The Tailscale login that the API accepts. */
   ownerLogin: string;
+  /**
+   * Development only: the login to use when a request has no Tailscale header,
+   * because `pnpm dev` runs with no Tailscale Serve in front.
+   */
+  devLogin?: string;
   /** Gives the database for a request. Tests use this to give each test its own database. */
   dbFor: (c: Context) => Db;
 };
@@ -16,9 +21,9 @@ export type AppOptions = {
 export const OWNER_HEADER = "Tailscale-User-Login";
 
 /** Accepts a request only when Tailscale Serve says that the owner sent it (ADR-0010). */
-export function ownerOnly(ownerLogin: string): MiddlewareHandler {
+export function ownerOnly(ownerLogin: string, devLogin?: string): MiddlewareHandler {
   return async (c, next) => {
-    const login = c.req.header(OWNER_HEADER);
+    const login = c.req.header(OWNER_HEADER) ?? devLogin;
     if (!ownerLogin || login !== ownerLogin) {
       return c.json({ error: "This site accepts only its owner." }, 403);
     }
@@ -26,7 +31,7 @@ export function ownerOnly(ownerLogin: string): MiddlewareHandler {
   };
 }
 
-export function createApp({ ownerLogin, dbFor }: AppOptions) {
+export function createApp({ ownerLogin, devLogin, dbFor }: AppOptions) {
   const handlers: ApiHandlers = {
     getState: (c) => {
       const db = dbFor(c);
@@ -74,7 +79,7 @@ export function createApp({ ownerLogin, dbFor }: AppOptions) {
     },
   };
 
-  const auth = ownerOnly(ownerLogin);
+  const auth = ownerOnly(ownerLogin, devLogin);
   const api = defineApi(handlers, [auth]);
 
   api.doc31("/openapi.json", {

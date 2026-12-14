@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "OWNER_LOGIN=${OWNER_LOGIN-dev@example.com} DATABASE_PATH=${DATABASE_PATH:-./dev.db} tsx watch src/server.ts",
+    "dev": "OWNER_LOGIN=${OWNER_LOGIN:-dev@example.com} DEV_LOGIN=${DEV_LOGIN-dev@example.com} DATABASE_PATH=${DATABASE_PATH:-./dev.db} tsx watch src/server.ts",
     "build": "tsup",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
