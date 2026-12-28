@@ -3,6 +3,7 @@ id: backtracking
 name: Backtracking
 order: 9
 problems: [78, 46, 39, 90, 79]
+lookalikes: [1d-dp, graphs, trees]
 ---
 
 ## Core idea

@@ -1,0 +1,65 @@
+# The companies that you can pick in Add company. A company with a file
+# content/lists/company-<id>.yaml has cards. Each other company shows
+# "Cards on the way" until a load adds its list file.
+companies:
+  - { id: adobe, name: Adobe }
+  - { id: airbnb, name: Airbnb }
+  - { id: amazon, name: Amazon }
+  - { id: apple, name: Apple }
+  - { id: atlassian, name: Atlassian }
+  - { id: bloomberg, name: Bloomberg }
+  - { id: booking, name: Booking.com }
+  - { id: bytedance, name: ByteDance }
+  - { id: capital-one, name: Capital One }
+  - { id: cisco, name: Cisco }
+  - { id: citadel, name: Citadel }
+  - { id: cloudflare, name: Cloudflare }
+  - { id: coinbase, name: Coinbase }
+  - { id: databricks, name: Databricks }
+  - { id: datadog, name: Datadog }
+  - { id: de-shaw, name: D. E. Shaw }
+  - { id: doordash, name: DoorDash }
+  - { id: dropbox, name: Dropbox }
+  - { id: ebay, name: eBay }
+  - { id: figma, name: Figma }
+  - { id: goldman-sachs, name: Goldman Sachs }
+  - { id: google, name: Google }
+  - { id: grab, name: Grab }
+  - { id: hudson-river-trading, name: Hudson River Trading }
+  - { id: ibm, name: IBM }
+  - { id: instacart, name: Instacart }
+  - { id: intuit, name: Intuit }
+  - { id: jane-street, name: Jane Street }
+  - { id: jpmorgan, name: JPMorgan }
+  - { id: linkedin, name: LinkedIn }
+  - { id: lyft, name: Lyft }
+  - { id: meta, name: Meta }
+  - { id: microsoft, name: Microsoft }
+  - { id: morgan-stanley, name: Morgan Stanley }
+  - { id: netflix, name: Netflix }
+  - { id: nvidia, name: Nvidia }
+  - { id: openai, name: OpenAI }
+  - { id: optiver, name: Optiver }
+  - { id: oracle, name: Oracle }
+  - { id: palantir, name: Palantir }
+  - { id: paypal, name: PayPal }
+  - { id: pinterest, name: Pinterest }
+  - { id: robinhood, name: Robinhood }
+  - { id: salesforce, name: Salesforce }
+  - { id: samsung, name: Samsung }
+  - { id: sea, name: Sea }
+  - { id: shopee, name: Shopee }
+  - { id: shopify, name: Shopify }
+  - { id: snap, name: Snap }
+  - { id: snowflake, name: Snowflake }
+  - { id: spotify, name: Spotify }
+  - { id: stripe, name: Stripe }
+  - { id: supabase, name: Supabase }
+  - { id: tesla, name: Tesla }
+  - { id: tiktok, name: TikTok }
+  - { id: two-sigma, name: Two Sigma }
+  - { id: uber, name: Uber }
+  - { id: visa, name: Visa }
+  - { id: walmart, name: Walmart Labs }
+  - { id: yahoo, name: Yahoo }
+  - { id: zoom, name: Zoom }

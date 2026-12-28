@@ -6,6 +6,7 @@ url: https://leetcode.com/problems/subarray-sum-equals-k/
 pattern: arrays-and-hashing
 template: prefix sum count
 source: attempted
+tree_path: [no, no, no, no, no, no, no, yes, no, no, no, no, no, no, no]
 ask: Count the contiguous subarrays that sum to k. Numbers can be negative.
 example: "[1,1,1], k = 2 gives 2. [1,-1,0], k = 0 gives 3"
 constraints: "1 <= n <= 2 * 10^4, -1000 <= nums[i] <= 1000, -10^7 <= k <= 10^7"

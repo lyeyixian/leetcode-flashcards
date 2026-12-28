@@ -3,6 +3,7 @@ id: 1d-dp
 name: 1-D dynamic programming
 order: 13
 problems: [70, 198, 322, 139, 300]
+lookalikes: [greedy, backtracking, 2d-dp]
 ---
 
 ## Core idea

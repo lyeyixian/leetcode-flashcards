@@ -3,6 +3,7 @@ id: intervals
 name: Intervals
 order: 11
 problems: [56, 57, 435, 452, 253]
+lookalikes: [greedy, heap, two-pointers]
 ---
 
 ## Core idea

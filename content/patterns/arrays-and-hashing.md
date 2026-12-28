@@ -1,8 +1,9 @@
 ---
 id: arrays-and-hashing
 name: Arrays and hashing
-order: 2
+order: 1
 problems: [49, 128, 238, 560]
+lookalikes: [two-pointers, sliding-window, binary-search]
 ---
 
 ## Core idea

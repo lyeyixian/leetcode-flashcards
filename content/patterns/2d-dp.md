@@ -3,6 +3,7 @@ id: 2d-dp
 name: 2-D dynamic programming
 order: 14
 problems: [62, 1143, 72, 416, 518]
+lookalikes: [1d-dp, backtracking, graphs]
 ---
 
 ## Core idea
