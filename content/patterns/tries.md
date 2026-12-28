@@ -3,6 +3,7 @@ id: tries
 name: Tries
 order: 15
 problems: [208, 211, 648, 1268, 212]
+lookalikes: [arrays-and-hashing, trees, backtracking]
 ---
 
 ## Core idea

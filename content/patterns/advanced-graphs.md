@@ -3,6 +3,7 @@ id: advanced-graphs
 name: Advanced graphs
 order: 17
 problems: [743]
+lookalikes: [graphs, heap, greedy]
 ---
 
 ## Core idea

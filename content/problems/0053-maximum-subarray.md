@@ -6,6 +6,7 @@ url: https://leetcode.com/problems/maximum-subarray/
 pattern: greedy
 template: running best
 source: attempted
+tree_path: [no, no, no, no, no, no, no, yes, no, no, no, no, no, yes]
 ask: Return the largest sum of a contiguous, non-empty subarray.
 example: "[-2,1,-3,4,-1,2,1,-5,4] gives 6, from [4,-1,2,1]"
 constraints: "1 <= n <= 10^5, -10^4 <= nums[i] <= 10^4"

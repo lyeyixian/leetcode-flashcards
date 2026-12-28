@@ -3,6 +3,7 @@ id: bit-manipulation
 name: Bit manipulation
 order: 16
 problems: []
+lookalikes: [arrays-and-hashing, 1d-dp, two-pointers]
 ---
 
 ## Core idea
