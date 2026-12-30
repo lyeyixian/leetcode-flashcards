@@ -48,7 +48,7 @@ A flashcard shows one LeetCode problem on the front. The back holds the steps th
 
 ### 6. A problem with no bottleneck
 
-- **Given** the brute force of a problem does not repeat work, such as 155 Min Stack
+- **Given** the brute force of a problem does not repeat work, such as 104 Maximum Depth of Binary Tree
 - **When** I reveal the steps
 - **Then** the card has no Bottleneck step
 - **And** the step after Brute force is Optimised
@@ -81,11 +81,11 @@ A flashcard shows one LeetCode problem on the front. The back holds the steps th
 - **When** I open the Optimised step
 - **Then** I see the full pseudocode with no blanks
 
-### 11. Open the problem on LeetCode
+### 11. The title does not open LeetCode
 
 - **Given** a card is on the screen
 - **When** I tap the problem title
-- **Then** the LeetCode page of the problem opens in a new tab
+- **Then** nothing opens, and the card stays on the screen
 
 ## Decisions
 
@@ -97,4 +97,4 @@ A flashcard shows one LeetCode problem on the front. The back holds the steps th
 - **The content can change later.** You said on 23 Nov 2026 that the card content is okay for now and the format is fine.
 - **Look-alike patterns as the wrong choices.** You agreed to this on 26 Nov 2026. A random wrong choice is easy to rule out.
 - **The labels `I have it` and `Show answer`.** You agreed to these on 26 Nov 2026.
-- **Tapping the title opens LeetCode.** You agreed to this on 26 Nov 2026.
+- **Tapping the title opens LeetCode.** You agreed to this on 26 Nov 2026. On 28 Dec 2026 you chose a panel, which cannot open LeetCode (LEF-5).
