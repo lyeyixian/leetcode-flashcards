@@ -44,6 +44,7 @@ A flashcard shows one LeetCode problem on the front. The back holds the steps th
 - **When** I read it
 - **Then** each line is a short point, not a paragraph
 - **And** the Brute force and Optimised steps show short pseudocode, the Optimised one in about 4 to 8 lines
+- **And** the Brute force step of a problem whose simple way never finishes, such as 133 Clone Graph, has short points and no pseudocode
 
 ### 6. A problem with no bottleneck
 
