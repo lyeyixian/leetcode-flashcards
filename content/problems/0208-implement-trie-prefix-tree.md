@@ -28,7 +28,9 @@ O(n · L) per query.
 ```
 words = []
 search(w): return w in words
-startsWith(p): return any(x.startswith(p) for x in words)
+startsWith(p):
+    return any(x.startswith(p)
+        for x in words)
 ```
 
 ## Bottleneck
@@ -41,7 +43,9 @@ startsWith(p): return any(x.startswith(p) for x in words)
 ```
 insert(word):
     node = root
-    for c in word: node = node.children.setdefault(c, TrieNode())
+    for c in word:
+        node = node.children.setdefault(c,
+            TrieNode())
     node.is_end = True
 walk(s):
     node = root
@@ -49,7 +53,9 @@ walk(s):
         node = node.children.get(c)
         if node is None: return None
     return node
-search(w): n = walk(w); return n is not None and n.is_end
+search(w):
+    n = walk(w)
+    return n is not None and n.is_end
 startsWith(p): return walk(p) is not None
 ```
 

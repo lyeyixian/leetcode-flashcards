@@ -43,12 +43,14 @@ return -1 if any fresh else minutes
 ## Optimised
 
 ```
-q = every rotten cell, fresh = count of 1s, minutes = 0
+q = every rotten cell
+fresh = count of 1s, minutes = 0
 while q and fresh:
     for _ in range(len(q)):
         r, c = q.popleft()
         for each fresh neighbour (x, y):
-            grid[x][y] = 2; fresh -= 1; q.append((x, y))
+            grid[x][y] = 2; fresh -= 1
+            q.append((x, y))
     minutes += 1
 return -1 if fresh else minutes
 ```

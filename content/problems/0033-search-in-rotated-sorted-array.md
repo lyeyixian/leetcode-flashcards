@@ -43,11 +43,14 @@ lo, hi = 0, n - 1
 while lo <= hi:
     mid = (lo + hi) // 2
     if nums[mid] == target: return mid
-    if nums[lo] <= nums[mid]:                  # left half sorted
-        if nums[lo] <= target < nums[mid]: hi = mid - 1
+    # left half sorted
+    if nums[lo] <= nums[mid]:
+        if nums[lo] <= target < nums[mid]:
+            hi = mid - 1
         else: lo = mid + 1
-    else:                                      # right half sorted
-        if nums[mid] < target <= nums[hi]: lo = mid + 1
+    else:  # right half sorted
+        if nums[mid] < target <= nums[hi]:
+            lo = mid + 1
         else: hi = mid - 1
 return -1
 ```

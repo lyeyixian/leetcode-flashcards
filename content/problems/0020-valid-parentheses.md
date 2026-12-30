@@ -44,7 +44,8 @@ pair = {")": "(", "]": "[", "}": "{"}
 stack = []
 for c in s:
     if c not in pair: stack.append(c)
-    elif not stack or stack.pop() != pair[c]: return False
+    elif not stack or stack.pop() != pair[c]:
+        return False
 return not stack
 ```
 

@@ -28,7 +28,9 @@ Exponential.
 ```
 def cut(i):
     if i == n: return True
-    return any(s.startswith(w, i) and cut(i + len(w)) for w in wordDict)
+    return any(s.startswith(w, i)
+        and cut(i + len(w))
+        for w in wordDict)
 ```
 
 ## Bottleneck

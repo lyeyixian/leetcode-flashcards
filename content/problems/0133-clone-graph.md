@@ -35,7 +35,8 @@ def dfs(old):
     if old in copies: return copies[old]
     new = Node(old.val)
     copies[old] = new
-    for nb in old.neighbors: new.neighbors.append(dfs(nb))
+    for nb in old.neighbors:
+        new.neighbors.append(dfs(nb))
     return new
 return dfs(node) if node else None
 ```

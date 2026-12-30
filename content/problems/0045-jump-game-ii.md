@@ -31,8 +31,10 @@ while q:
     for _ in range(len(q)):
         i = q.popleft()
         if i == n - 1: return jumps
-        for j in range(i + 1, min(n, i + nums[i] + 1)):
-            if j not in seen: seen.add(j); q.append(j)
+        for j in range(i + 1,
+                min(n, i + nums[i] + 1)):
+            if j not in seen:
+                seen.add(j); q.append(j)
     jumps += 1
 ```
 
@@ -46,7 +48,8 @@ while q:
 ```
 left = right = jumps = 0
 while right < n - 1:
-    far = max(i + nums[i] for i in range(left, right + 1))
+    far = max(i + nums[i]
+        for i in range(left, right + 1))
     left, right = right + 1, far
     jumps += 1
 return jumps

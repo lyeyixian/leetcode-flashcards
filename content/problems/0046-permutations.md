@@ -41,7 +41,8 @@ for a in nums:
 ```
 used = [False] * n
 def bt():
-    if len(path) == n: res.append(path[:]); return
+    if len(path) == n:
+        res.append(path[:]); return
     for i in range(n):
         if used[i]: continue
         used[i] = True; path.append(nums[i])

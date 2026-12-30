@@ -28,9 +28,12 @@ constraints: "1 <= len(candidates) <= 30, 2 <= candidates[i] <= 40, distinct, 1 
 
 ```
 def bt(total):
-    if total == target: add sorted(path) to a set
+    if total == target:
+        add sorted(path) to a set
     if total >= target: return
-    for x in candidates: path.append(x); bt(total + x); path.pop()
+    for x in candidates:
+        path.append(x); bt(total + x)
+        path.pop()
 ```
 
 ## Bottleneck
@@ -43,7 +46,8 @@ def bt(total):
 ```
 candidates.sort()
 def bt(start, remaining):
-    if remaining == 0: res.append(path[:]); return
+    if remaining == 0:
+        res.append(path[:]); return
     for i in range(start, len(candidates)):
         if candidates[i] > remaining: break
         path.append(candidates[i])

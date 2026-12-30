@@ -27,7 +27,8 @@ constraints: "1 <= days <= n <= 5 * 10^4, 1 <= weights[i] <= 500"
 O(n · m), m = sum(weights).
 
 ```
-for cap in range(max(weights), sum(weights) + 1):
+for cap in range(max(weights),
+        sum(weights) + 1):
     if days_needed(cap) <= days:
         return cap
 ```
@@ -45,7 +46,8 @@ while lo < hi:
     mid = (lo + hi) // 2
     need, load = 1, 0
     for w in weights:
-        if load + w > mid: need += 1; load = 0
+        if load + w > mid:
+            need += 1; load = 0
         load += w
     if need <= days: hi = mid
     else: lo = mid + 1

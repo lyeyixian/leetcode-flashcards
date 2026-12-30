@@ -29,7 +29,8 @@ O(N · k), N = total nodes.
 dummy = tail = ListNode()
 while any list is non-empty:
     scan every head for the smallest
-    tail.next = it; tail = it; advance that list
+    tail.next = it; tail = it
+    advance that list
 return dummy.next
 ```
 
@@ -41,12 +42,16 @@ return dummy.next
 ## Optimised
 
 ```
-h = [(l.val, i, l) for i, l in enumerate(lists) if l]; heapify(h)
+h = [(l.val, i, l)
+     for i, l in enumerate(lists) if l]
+heapify(h)
 dummy = tail = ListNode()
 while h:
     _, i, node = heappop(h)
     tail.next = node; tail = node
-    if node.next: heappush(h, (node.next.val, i, node.next))
+    if node.next:
+        heappush(h,
+            (node.next.val, i, node.next))
 return dummy.next
 ```
 

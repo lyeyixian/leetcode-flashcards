@@ -27,7 +27,9 @@ O(2^n). Every keep or skip choice.
 
 ```
 def longest(i):         # ends at i
-    return 1 + max((longest(j) for j < i if nums[j] < nums[i]), default=0)
+    return 1 + max((longest(j)
+        for j < i if nums[j] < nums[i]),
+        default=0)
 return max(longest(i) for i in range(n))
 ```
 
@@ -41,7 +43,8 @@ return max(longest(i) for i in range(n))
 dp = [1] * n
 for i in range(n):
     for j in range(i):
-        if nums[j] < nums[i]: dp[i] = max(dp[i], dp[j] + 1)
+        if nums[j] < nums[i]:
+            dp[i] = max(dp[i], dp[j] + 1)
 return max(dp)
 ```
 

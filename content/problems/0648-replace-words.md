@@ -30,7 +30,9 @@ O(words · roots · L).
 for each word:
     best = word
     for root in dictionary:
-        if word.startswith(root) and len(root) < len(best): best = root
+        if (word.startswith(root)
+                and len(root) < len(best)):
+            best = root
 ```
 
 ## Bottleneck
@@ -49,7 +51,8 @@ def shortest(word):
         if node is None: return word
         if node.is_end: return word[:i + 1]
     return word
-return " ".join(shortest(w) for w in sentence.split())
+return " ".join(
+    shortest(w) for w in sentence.split())
 ```
 
 ## Invariant

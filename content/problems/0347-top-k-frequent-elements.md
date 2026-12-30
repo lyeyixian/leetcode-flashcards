@@ -27,7 +27,8 @@ O(n log n). Count, then sort all values by count.
 
 ```
 count = Counter(nums)
-return sorted(count, key=count.get, reverse=True)[:k]
+return sorted(count,
+    key=count.get, reverse=True)[:k]
 ```
 
 ## Bottleneck

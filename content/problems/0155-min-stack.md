@@ -41,7 +41,9 @@ def getMin():
 ## Optimised
 
 ```
-push(val): stack.append((val, min(val, stack[-1][1]) if stack else val))
+push(val): stack.append((val,
+    min(val, stack[-1][1])
+    if stack else val))
 pop():     stack.pop()
 top():     return stack[-1][0]
 getMin():  return stack[-1][1]

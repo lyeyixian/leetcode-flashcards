@@ -27,8 +27,10 @@ O(n²) on a chain.
 
 ```
 for each node:
-    if max(node.left subtree) >= node.val: return False
-    if min(node.right subtree) <= node.val: return False
+    if max(node.left subtree) >= node.val:
+        return False
+    if min(node.right subtree) <= node.val:
+        return False
 return True
 ```
 
@@ -43,7 +45,8 @@ return True
 def ok(node, lo, hi):
     if node is None: return True
     if not (lo < node.val < hi): return False
-    return ok(node.left, lo, node.val) and ok(node.right, node.val, hi)
+    return (ok(node.left, lo, node.val)
+        and ok(node.right, node.val, hi))
 return ok(root, -inf, inf)
 ```
 

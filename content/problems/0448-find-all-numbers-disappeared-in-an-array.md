@@ -42,7 +42,8 @@ return [v for v in 1..n if not seen[v]]
 for x in nums:
     i = abs(x) - 1
     nums[i] = -abs(nums[i])
-return [i + 1 for i, x in enumerate(nums) if x > 0]
+return [i + 1
+    for i, x in enumerate(nums) if x > 0]
 ```
 
 ## Invariant

@@ -29,7 +29,8 @@ About O(n³).
 ```
 repeat until nothing changes:
     for each pair i, j:
-        if they overlap: replace both with their merge
+        if they overlap:
+            replace both with their merge
 ```
 
 ## Bottleneck
@@ -43,7 +44,8 @@ repeat until nothing changes:
 intervals.sort()
 ans = []
 for s, e in intervals:
-    if ans and ans[-1][1] >= s: ans[-1][1] = max(ans[-1][1], e)
+    if ans and ans[-1][1] >= s:
+        ans[-1][1] = max(ans[-1][1], e)
     else: ans.append([s, e])
 return ans
 ```

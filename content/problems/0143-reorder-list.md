@@ -28,7 +28,8 @@ O(n) time, O(n) space.
 ```
 nodes = copy every node into an array
 i, j = 0, n - 1
-link nodes[i] -> nodes[j] -> nodes[i + 1] ... until they meet
+link (nodes[i] -> nodes[j]
+    -> nodes[i + 1] ... until they meet)
 set the last next to None
 ```
 

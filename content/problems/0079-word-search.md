@@ -36,9 +36,12 @@ constraints: "1 <= rows, cols <= 6, 1 <= len(word) <= 15, letters only"
 ```
 def bt(r, c, k):
     if k == len(word): return True
-    if out of bounds or board[r][c] != word[k]: return False
+    if (out of bounds
+            or board[r][c] != word[k]):
+        return False
     board[r][c] = "#"
-    found = any(bt(r + dr, c + dc, k + 1) for dr, dc in four directions)
+    found = any(bt(r + dr, c + dc, k + 1)
+        for dr, dc in four directions)
     board[r][c] = word[k]
     return found
 return any(bt(r, c, 0) for every cell)

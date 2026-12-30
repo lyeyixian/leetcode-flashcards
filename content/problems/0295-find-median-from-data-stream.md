@@ -27,7 +27,8 @@ addNum O(n), findMedian O(1).
 
 ```
 addNum(x): insort(arr, x)
-findMedian(): middle of arr, or mean of the two middles
+findMedian():
+    middle of arr, or mean of the two middles
 ```
 
 ## Bottleneck
@@ -41,7 +42,8 @@ findMedian(): middle of arr, or mean of the two middles
 addNum(x):
     heappush(lo, -x)
     heappush(hi, -heappop(lo))
-    if len(hi) > len(lo): heappush(lo, -heappop(hi))
+    if len(hi) > len(lo):
+        heappush(lo, -heappop(hi))
 findMedian():
     if len(lo) > len(hi): return -lo[0]
     return (-lo[0] + hi[0]) / 2

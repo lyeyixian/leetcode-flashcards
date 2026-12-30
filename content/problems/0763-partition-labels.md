@@ -27,7 +27,8 @@ O(n²).
 
 ```
 for each gap i:
-    if no letter in s[:i] appears in s[i:]: cut here
+    if no letter in s[:i] appears in s[i:]:
+        cut here
 ```
 
 ## Bottleneck
@@ -42,7 +43,9 @@ last = {c: i for i, c in enumerate(s)}
 start = end = 0
 for i, c in enumerate(s):
     end = max(end, last[c])
-    if i == end: res.append(i - start + 1); start = i + 1
+    if i == end:
+        res.append(i - start + 1)
+        start = i + 1
 return res
 ```
 

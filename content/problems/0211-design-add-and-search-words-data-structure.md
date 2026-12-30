@@ -27,7 +27,9 @@ O(n · L) per search.
 
 ```
 for w in words:
-    if len(w) == len(q) and all(a == b or b == "." for a, b in zip(w, q)):
+    if len(w) == len(q) and all(
+            a == b or b == "."
+            for a, b in zip(w, q)):
         return True
 return False
 ```
@@ -43,9 +45,11 @@ return False
 def dfs(node, i):
     if i == len(word): return node.is_end
     if word[i] == ".":
-        return any(dfs(ch, i + 1) for ch in node.children.values())
+        return any(dfs(ch, i + 1)
+            for ch in node.children.values())
     nxt = node.children.get(word[i])
-    return nxt is not None and dfs(nxt, i + 1)
+    return (nxt is not None
+        and dfs(nxt, i + 1))
 return dfs(root, 0)
 ```
 

@@ -27,7 +27,8 @@ O(n²) on a chain.
 
 ```
 for each node:
-    best = max(best, height(node.left) + height(node.right))
+    best = max(best, height(node.left)
+        + height(node.right))
 ```
 
 ## Bottleneck
@@ -42,7 +43,8 @@ best = 0
 def height(node):
     nonlocal best
     if node is None: return 0
-    l, r = height(node.left), height(node.right)
+    l, r = (height(node.left),
+        height(node.right))
     best = max(best, l + r)
     return 1 + max(l, r)
 height(root)

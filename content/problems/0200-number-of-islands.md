@@ -30,12 +30,14 @@ constraints: "1 <= rows, cols <= 300, cells are \"0\" or \"1\""
 
 ```
 def dfs(r, c):
-    if out of bounds or grid[r][c] != "1": return
+    if out of bounds or grid[r][c] != "1":
+        return
     grid[r][c] = "0"
     dfs four neighbours
 count = 0
 for every cell:
-    if grid[r][c] == "1": count += 1; dfs(r, c)
+    if grid[r][c] == "1":
+        count += 1; dfs(r, c)
 return count
 ```
 

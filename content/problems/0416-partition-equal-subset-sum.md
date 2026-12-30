@@ -27,10 +27,11 @@ constraints: "1 <= n <= 200, 1 <= nums[i] <= 100"
 O(2^n).
 
 ```
-def can(i, t):        # some of nums[:i] make t
+def can(i, t):   # some of nums[:i] make t
     if t == 0: return True
     if i == 0 or t < 0: return False
-    return can(i - 1, t) or can(i - 1, t - nums[i - 1])
+    return (can(i - 1, t)
+        or can(i - 1, t - nums[i - 1]))
 return total % 2 == 0 and can(n, total // 2)
 ```
 

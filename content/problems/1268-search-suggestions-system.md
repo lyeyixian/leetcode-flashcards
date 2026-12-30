@@ -29,7 +29,8 @@ O(m · n · L).
 products.sort()
 for k in 1..len(searchWord):
     prefix = searchWord[:k]
-    res.append([p for p in products if p.startswith(prefix)][:3])
+    res.append([p for p in products
+        if p.startswith(prefix)][:3])
 ```
 
 ## Bottleneck
@@ -43,11 +44,14 @@ for k in 1..len(searchWord):
 for p in sorted(products):
     node = root
     for c in p:
-        node = node.children.setdefault(c, TrieNode())
-        if len(node.top) < 3: node.top.append(p)
+        node = node.children.setdefault(c,
+            TrieNode())
+        if len(node.top) < 3:
+            node.top.append(p)
 node = root
 for c in searchWord:
-    node = node.children.get(c) if node else None
+    node = (node.children.get(c)
+        if node else None)
     res.append(node.top if node else [])
 ```
 
