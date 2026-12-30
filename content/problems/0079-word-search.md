@@ -24,7 +24,17 @@ constraints: "1 <= rows, cols <= 6, 1 <= len(word) <= 15, letters only"
 
 ## Brute force
 
-- Same search with no early stop, trying all paths of length len(word) from every cell. O(r · c · 4^L).
+- Same search with no early stop, trying all paths of length len(word) from every cell. O(r · c · L · 4^L).
+
+```
+def bt(path):
+    if len(path) == len(word):
+        return (no cell repeats in path
+            and its letters spell word)
+    return any(bt(path + [nb])
+        for nb in neighbours of path[-1])
+return any(bt([cell]) for every cell)
+```
 
 ## Bottleneck
 
