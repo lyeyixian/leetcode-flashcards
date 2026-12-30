@@ -30,7 +30,8 @@ O(n²).
 sort cars by position
 time[i] = (target - pos[i]) / speed[i]
 for each car i:
-    if any car ahead of i has time >= time[i]:
+    if (any car ahead of i
+            has time >= time[i]):
         i joins a fleet ahead
     else: fleets += 1
 ```
@@ -44,7 +45,8 @@ for each car i:
 
 ```
 stack = []
-for pos, s in sorted(zip(position, speed), reverse=True):
+for pos, s in sorted(
+        zip(position, speed), reverse=True):
     t = (target - pos) / s
     if not stack or t > stack[-1]:
         stack.append(t)

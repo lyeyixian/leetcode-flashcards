@@ -33,7 +33,8 @@ def dfs(u, d):
         if d + w < best.get(v, inf):
             best[v] = d + w; dfs(v, d + w)
 dfs(k, 0)
-return max(best.values()) if len(best) == n else -1
+return (max(best.values())
+    if len(best) == n else -1)
 ```
 
 ## Bottleneck
@@ -51,8 +52,10 @@ while h:
     if u in dist: continue
     dist[u] = d
     for v, w in adj[u]:
-        if v not in dist: heappush(h, (d + w, v))
-return max(dist.values()) if len(dist) == n else -1
+        if v not in dist:
+            heappush(h, (d + w, v))
+return (max(dist.values())
+    if len(dist) == n else -1)
 ```
 
 ## Invariant

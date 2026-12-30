@@ -28,7 +28,8 @@ O(2^n).
 ```
 def best(i):
     if i >= n: return 0
-    return max(nums[i] + best(i + 2), best(i + 1))
+    return max(nums[i] + best(i + 2),
+        best(i + 1))
 ```
 
 ## Bottleneck

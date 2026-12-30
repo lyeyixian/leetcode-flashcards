@@ -31,13 +31,15 @@ def walk(node, d):
     if node is None: return
     if d == len(out): out.append([])
     out[d].append(node.val)
-    walk(node.left, d + 1); walk(node.right, d + 1)
+    walk(node.left, d + 1)
+    walk(node.right, d + 1)
 ```
 
 ## Optimised
 
 ```
-out = [], q = deque([root]) if root else deque()
+out = []
+q = deque([root]) if root else deque()
 while q:
     level = []
     for _ in range(len(q)):

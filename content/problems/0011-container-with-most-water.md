@@ -29,7 +29,8 @@ O(n²).
 ```
 for i in range(n):
     for j in range(i + 1, n):
-        best = max(best, (j - i) * min(height[i], height[j]))
+        best = max(best, (j - i)
+            * min(height[i], height[j]))
 ```
 
 ## Bottleneck
@@ -42,7 +43,8 @@ for i in range(n):
 ```
 l, r = 0, n - 1, best = 0
 while l < r:
-    best = max(best, (r - l) * min(height[l], height[r]))
+    best = max(best,
+        (r - l) * min(height[l], height[r]))
     if height[l] < height[r]: l += 1
     else: r -= 1
 return best

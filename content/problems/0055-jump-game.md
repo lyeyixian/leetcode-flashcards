@@ -28,7 +28,8 @@ Exponential.
 ```
 def can(i):
     if i >= n - 1: return True
-    return any(can(i + j) for j in range(1, nums[i] + 1))
+    return any(can(i + j)
+        for j in range(1, nums[i] + 1))
 ```
 
 ## Bottleneck

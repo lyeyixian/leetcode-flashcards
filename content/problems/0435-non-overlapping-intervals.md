@@ -29,7 +29,8 @@ O(2^n).
 sort; def bt(i, prev_end):
     if i == n: return 0
     skip = bt(i + 1, prev_end)
-    take = 1 + bt(i + 1, end_i) if start_i >= prev_end else 0
+    take = (1 + bt(i + 1, end_i)
+        if start_i >= prev_end else 0)
     return max(skip, take)
 return n - bt(0, -inf)
 ```

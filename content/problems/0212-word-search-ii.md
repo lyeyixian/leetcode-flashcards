@@ -27,7 +27,8 @@ O(W · r · c · 3^L).
 
 ```
 for word in words:
-    if exist(board, word): res.append(word)   # 79 Word Search
+    # 79 Word Search
+    if exist(board, word): res.append(word)
 ```
 
 ## Bottleneck
@@ -43,9 +44,11 @@ def dfs(r, c, node):
     ch = board[r][c]
     nxt = node.children.get(ch)
     if nxt is None: return
-    if nxt.word: res.append(nxt.word); nxt.word = None
+    if nxt.word:
+        res.append(nxt.word); nxt.word = None
     board[r][c] = "#"
-    for each in-bounds neighbour (x, y): dfs(x, y, nxt)
+    for each in-bounds neighbour (x, y):
+        dfs(x, y, nxt)
     board[r][c] = ch
 for every cell: dfs(r, c, root)
 ```

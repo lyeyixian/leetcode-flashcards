@@ -44,8 +44,11 @@ nums.sort()
 def bt(start):
     res.append(path[:])
     for i in range(start, n):
-        if i > start and nums[i] == nums[i - 1]: continue
-        path.append(nums[i]); bt(i + 1); path.pop()
+        if (i > start
+                and nums[i] == nums[i - 1]):
+            continue
+        path.append(nums[i])
+        bt(i + 1); path.pop()
 bt(0)
 ```
 

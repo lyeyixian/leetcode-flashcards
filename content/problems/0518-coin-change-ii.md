@@ -29,7 +29,8 @@ O(2^(n + amount)).
 def ways(i, a):       # coins[:i] make a
     if a == 0: return 1
     if i == 0 or a < 0: return 0
-    return ways(i - 1, a) + ways(i, a - coins[i - 1])
+    return (ways(i - 1, a)
+        + ways(i, a - coins[i - 1]))
 ```
 
 ## Bottleneck

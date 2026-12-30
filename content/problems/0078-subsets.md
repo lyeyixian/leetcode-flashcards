@@ -28,7 +28,8 @@ O(n · 2^n). Every bitmask.
 
 ```
 for mask in range(2 ** n):
-    res.append([nums[i] for i in range(n) if mask >> i & 1])
+    res.append([nums[i]
+        for i in range(n) if mask >> i & 1])
 ```
 
 ## Bottleneck
@@ -43,7 +44,8 @@ res, path = [], []
 def bt(start):
     res.append(path[:])
     for i in range(start, n):
-        path.append(nums[i]); bt(i + 1); path.pop()
+        path.append(nums[i])
+        bt(i + 1); path.pop()
 bt(0)
 return res
 ```

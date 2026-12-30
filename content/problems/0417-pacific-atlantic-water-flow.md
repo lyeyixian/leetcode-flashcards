@@ -28,7 +28,8 @@ O((r · c)²).
 
 ```
 for each cell:
-    DFS downhill, note if it reaches each ocean
+    DFS downhill,
+    note if it reaches each ocean
     if both: add it
 ```
 
@@ -44,7 +45,8 @@ def dfs(r, c, seen):
     if (r, c) in seen: return
     seen.add((r, c))
     for each in-bounds neighbour (x, y):
-        if heights[x][y] >= heights[r][c]: dfs(x, y, seen)
+        if heights[x][y] >= heights[r][c]:
+            dfs(x, y, seen)
 for r: dfs(r, 0, pac); dfs(r, C - 1, atl)
 for c: dfs(0, c, pac); dfs(R - 1, c, atl)
 return pac & atl

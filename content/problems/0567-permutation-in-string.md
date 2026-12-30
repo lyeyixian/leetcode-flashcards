@@ -47,7 +47,8 @@ for r, c in enumerate(s2):
     diff[c] -= 1
     if r >= m:
         diff[s2[r - m]] += 1
-    if r >= m - 1 and all counts in diff are 0:
+    if (r >= m - 1
+            and all counts in diff are 0):
         return True
 return False
 ```

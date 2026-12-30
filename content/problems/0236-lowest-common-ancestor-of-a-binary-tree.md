@@ -28,7 +28,8 @@ O(n²) on a chain.
 
 ```
 for each node, top-down:
-    if contains(node, p) and contains(node, q):
+    if (contains(node, p)
+            and contains(node, q)):
         keep it as the latest candidate
 return the deepest candidate
 ```
@@ -42,7 +43,8 @@ return the deepest candidate
 
 ```
 def lca(node):
-    if node is None or node is p or node is q:
+    if (node is None or node is p
+            or node is q):
         return node
     l, r = lca(node.left), lca(node.right)
     if l and r: return node

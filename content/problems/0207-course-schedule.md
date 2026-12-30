@@ -29,7 +29,9 @@ About O(V · (V + E)).
 ```
 for each course:
     follow its prerequisites down to the end
-    if you come back to a course on the current path: return False
+    if (you come back to a course
+            on the current path):
+        return False
 return True
 ```
 
@@ -41,8 +43,11 @@ return True
 ## Optimised
 
 ```
-for a, b in prereqs: after[b].append(a); indeg[a] += 1
-q = deque(c for c in range(n) if indeg[c] == 0), taken = 0
+for a, b in prereqs:
+    after[b].append(a); indeg[a] += 1
+q = deque(c for c in range(n)
+    if indeg[c] == 0)
+taken = 0
 while q:
     c = q.popleft(); taken += 1
     for nxt in after[c]:

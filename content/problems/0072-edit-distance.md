@@ -29,8 +29,10 @@ O(3^(m + n)).
 def ed(i, j):
     if i == 0: return j
     if j == 0: return i
-    if word1[i - 1] == word2[j - 1]: return ed(i - 1, j - 1)
-    return 1 + min(ed(i - 1, j - 1), ed(i - 1, j), ed(i, j - 1))
+    if word1[i - 1] == word2[j - 1]:
+        return ed(i - 1, j - 1)
+    return 1 + min(ed(i - 1, j - 1),
+        ed(i - 1, j), ed(i, j - 1))
 ```
 
 ## Bottleneck
@@ -43,8 +45,12 @@ def ed(i, j):
 dp[i][0] = i, dp[0][j] = j
 for i in 1..m:
     for j in 1..n:
-        if word1[i - 1] == word2[j - 1]: dp[i][j] = dp[i - 1][j - 1]
-        else: dp[i][j] = 1 + min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1])
+        if word1[i - 1] == word2[j - 1]:
+            dp[i][j] = dp[i - 1][j - 1]
+        else:
+            dp[i][j] = 1 + min(
+                dp[i - 1][j - 1],
+                dp[i - 1][j], dp[i][j - 1])
 return dp[m][n]
 ```
 

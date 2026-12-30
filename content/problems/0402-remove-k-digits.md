@@ -29,7 +29,9 @@ O(nk).
 ```
 repeat k times:
     j = 0
-    while j + 1 < len(num) and num[j] <= num[j + 1]: j += 1
+    while (j + 1 < len(num)
+            and num[j] <= num[j + 1]):
+        j += 1
     remove num[j]
 return num.lstrip("0") or "0"
 ```

@@ -28,7 +28,8 @@ O(n log n).
 
 ```
 intervals.append(newInterval)
-return merge(intervals)    # sort, then merge into the last
+# sort, then merge into the last
+return merge(intervals)
 ```
 
 ## Bottleneck
@@ -40,9 +41,11 @@ return merge(intervals)    # sort, then merge into the last
 
 ```
 ans, i = [], 0, ns, ne = newInterval
-while i < n and intervals[i][1] < ns: ans.append(intervals[i]); i += 1
+while i < n and intervals[i][1] < ns:
+    ans.append(intervals[i]); i += 1
 while i < n and intervals[i][0] <= ne:
-    ns = min(ns, intervals[i][0]); ne = max(ne, intervals[i][1]); i += 1
+    ns = min(ns, intervals[i][0])
+    ne = max(ne, intervals[i][1]); i += 1
 ans.append([ns, ne])
 ans.extend(intervals[i:])
 return ans

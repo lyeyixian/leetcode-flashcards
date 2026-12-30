@@ -28,7 +28,8 @@ O(T · 26), T = len(tasks). Simulate each unit.
 
 ```
 while tasks left:
-    pick any letter whose cooldown is over, run it
+    pick any letter whose cooldown is over
+    run it
     otherwise idle
     tick every letter's cooldown down by one
 ```
@@ -41,7 +42,8 @@ while tasks left:
 ## Optimised
 
 ```
-h = [-c for c in Counter(tasks).values()]; heapify(h)
+h = [-c for c in Counter(tasks).values()]
+heapify(h)
 cool, t = deque(), 0
 while h or cool:
     t += 1
