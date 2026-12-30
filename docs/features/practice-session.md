@@ -13,7 +13,7 @@ A practice session is the main way you use the site. You open `Practice` and the
 - **Given** I have cards that are due today and new cards that I did not see yet
 - **When** I open `Practice`
 - **Then** I see the number of due cards and the number of new cards for today
-- **And** I see a `Start` button
+- **And** I see a `Start` button, and `New cards a day` with minus and plus buttons
 
 ### 2. Due cards come first
 
@@ -36,9 +36,10 @@ A practice session is the main way you use the site. You open `Practice` and the
 
 ### 5. Change the number of new cards a day
 
-- **Given** I am in `Settings`
-- **When** I change `New cards a day` to a different number
-- **Then** the next session uses that number of new cards
+- **Given** I am on the first screen
+- **When** I tap minus or plus beside `New cards a day`
+- **Then** the number changes by one, from 1 to 20
+- **And** the next session uses that number of new cards
 
 ### 6. New cards mix the patterns
 
@@ -87,7 +88,7 @@ The rules are:
 - **When** I open `Practice`
 - **Then** I see the message `All done for today`
 - **And** I see the date when the next card is due
-- **And** I see the `5 more cards` button, `Pattern quiz` and the `New problem` button as other things to do
+- **And** I see the `5 more cards` button as the other thing to do
 
 ### 12. Stop in the middle of a session
 
@@ -108,7 +109,6 @@ The rules are:
 - **Given** I saw every card from the problems that I attempted
 - **When** I finish today's cards
 - **Then** I do not see the `5 more cards` button
-- **And** I can still tap `New problem`
 
 ### 15. The day ends before I finish
 
@@ -130,7 +130,7 @@ The rules are:
 - **5 new cards a day, with a setting.** You chose the default and asked for the setting on 20 Nov 2026.
 - **New cards mix the patterns after each pattern's first problems.** You chose this on 20 Nov 2026, over new cards in list order.
 - **A rule under each rating button.** You agreed to this on 20 Nov 2026 from the research.
-- **You can keep going after the new cards for the day.** You asked for this on 6 Dec 2026. `5 more cards` takes cards from the problems you attempted. `New problem` stays for problems you never attempted. Extra cards come back on the normal schedule.
+- **You can keep going after the new cards for the day.** You asked for this on 6 Dec 2026. `5 more cards` takes cards from the problems you attempted. `New problem` is a later part, for problems you never attempted. Extra cards come back on the normal schedule.
 - **New cards are a window over the backlog.** You said on 6 Dec 2026 that the 5 a day is a sliding window over the backlog. New cards that you did not reach come first the next day, and they do not add to the 5. Ratings you gave stay.
 - **No limit on due cards, and no count of cards due tomorrow.** You chose on 6 Dec 2026 to keep due cards with no limit, and not to show how many cards are due tomorrow.
 - **The start screen, the done screen and picking up partway.** You agreed to criteria 1, 11 and 12 on 6 Dec 2026.
