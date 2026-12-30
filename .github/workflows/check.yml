@@ -17,3 +17,13 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests
       - run: python3 scripts/check_code_width.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Read every card with the panel's reader
+        run: node -e 'import("./flashcards-panel/engine/content/read.ts").then((r) => console.log(r.readContent("content").cards.length, "cards read"))'
+      # The screen tests skip here, because they need the iPhone app's page code.
+      - name: Run the panel's tests on made-up databases
+        run: node --test 'flashcards-panel/tests/*.test.ts'
+        env:
+          CARDS: content
