@@ -1,9 +1,9 @@
 # Every page
 
-These criteria apply to all pages of the site. The other feature files do not repeat them. You use the site on your phone on a train.
+These criteria apply to every page of the flashcards. The other feature files do not repeat them. You use the flashcards on your phone on a train.
 
 **As** the person who practises LeetCode on the commute,
-**I want** the site to work on my phone and keep every rating,
+**I want** the flashcards to work on my phone and keep every rating,
 **so that** I can practise for the full trip and keep my progress.
 
 ## Acceptance criteria
@@ -22,51 +22,51 @@ These criteria apply to all pages of the site. The other feature files do not re
 - **Then** I can do it with taps only
 - **And** no page asks me to type text
 
-### 3. Add the site to the home screen
+### 3. Open the flashcards from Infinitary
 
-- **Given** I open the site in the phone browser
-- **When** I choose to add it to my home screen
-- **Then** an icon for the site is on my home screen
-- **And** the site opens full screen from that icon, with no browser address bar
+- **Given** I open Infinitary on my iPhone
+- **When** I tap Panels, then Flashcards
+- **Then** I see the practice session
 
-### 4. Use the site with a connection
+### 4. Use the flashcards with a connection
 
-- **Given** my phone has a signal and Tailscale is on
-- **When** I open the site from the home screen
-- **Then** I see all the pages and all the cards
+- **Given** my phone has a signal
+- **When** I open Flashcards in Infinitary
+- **Then** I see the practice session and all the cards that are due
 
-### 5. Open the site with no connection
+### 5. Open the flashcards with no connection
 
-- **Given** my phone has no signal, or Tailscale is off
-- **When** I open the site
-- **Then** I see the message `No connection. Check your signal and Tailscale.`
+- **Given** my phone has no signal
+- **When** I open Flashcards
+- **Then** I see the message `No connection. Check your signal.`
 
 ### 6. Keep a rating when the signal drops
 
 - **Given** I rated a card and the rating did not reach the server
-- **When** the site next reaches the server
-- **Then** the site sends that rating, and I do not lose it
+- **When** I look at the card
+- **Then** the card stays on the screen, and I see `Not sent`
+- **When** I tap the same rating again
+- **Then** the rating is saved once, and I do not lose it
 
 ### 7. See the same progress on every device
 
 - **Given** I rated cards on my phone
-- **When** I open the site on my laptop
+- **When** I open the flashcards on my laptop
 - **Then** I see the same due cards, ratings and settings as on my phone
 
-### 8. Go between the main pages
+### 8. Go between the main pages (later part)
 
-- **Given** I am on any page
-- **When** I look at the bottom of the screen
-- **Then** I see a menu with `Practice`, `Pattern quiz`, `Patterns`, `Desk list` and `Settings`
-- **And** the menu item of the current page is marked
+Version 1 has no menu. The menu comes with the later parts.
 
 ## Decisions
 
 - **Progress is the same on all devices.** You chose this on 20 Nov 2026, over progress that stays only on the phone.
-- **The site needs a connection.** You chose this on 6 Dec 2026, because your phone has a signal most of the time. This replaces "the site works with no signal" from 20 Nov 2026. The site still installs to the home screen like an app.
+- **The flashcards need a connection.** You chose this on 6 Dec 2026, because your phone has a signal most of the time. This replaces "the website works with no signal" from 20 Nov 2026.
 - **The label `No connection. Check your signal and Tailscale.`** You agreed to this on 6 Dec 2026.
 - **No typing.** You said on 20 Nov 2026 that you do not want to type on the commute.
-- **Only you use the site in this version.** You said on 26 Nov 2026 that you are the only person for now. Opening it to other people is for a later version.
+- **Only you use the flashcards in this version.** You said on 26 Nov 2026 that you are the only person for now. Opening it to other people is for a later version.
 - **The menu labels.** You agreed on 26 Nov 2026 to `Practice`, `Pattern quiz`, `Patterns` and `Settings`. You chose `Pattern quiz` over `Drill`.
 - **The new problem controls are in `Settings`.** You agreed to this on 26 Nov 2026.
+- **The panel, not the website.** You chose this on 28 Dec 2026 (LEF-5). Version 1 has no home screen icon and no page menu. Both are later parts.
+- **The label `No connection. Check your signal.`** It replaces the website's label, which named Tailscale. You accepted it on 30 Dec 2026, with the other words of this change.
 - **The desk list has its own page in the menu.** You chose this on 26 Nov 2026, over a link inside `Practice`.
