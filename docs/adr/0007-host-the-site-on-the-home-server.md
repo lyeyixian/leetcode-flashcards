@@ -1,6 +1,6 @@
 # ADR-0007: Host the site on the home server
 
-**Status:** Accepted (2026-11-25)
+**Status:** Superseded by [ADR-0024](0024-run-the-flashcards-as-an-infinitary-panel.md) (2026-12-30)
 
 ## Context
 
