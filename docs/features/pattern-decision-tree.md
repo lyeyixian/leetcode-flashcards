@@ -1,6 +1,6 @@
 # Pattern decision tree
 
-The pattern decision tree is a set of yes or no questions about a problem. Each answer narrows the choice until one pattern is left. You see the full tree on the patterns page, and you can walk it on a card to pick the pattern.
+The pattern decision tree is a set of yes or no questions about a problem. Each answer narrows the choice until one pattern is left. You can walk the tree on a card to pick the pattern. The full tree comes with the patterns page, a later part.
 
 **As** the person who practises LeetCode on the commute,
 **I want** a fixed set of questions that lead me to the right pattern,
@@ -8,12 +8,14 @@ The pattern decision tree is a set of yes or no questions about a problem. Each 
 
 ## Acceptance criteria
 
-### 1. See the full tree
+### 1. See the full tree (later part)
 
 - **Given** I am on `Patterns`
 - **When** I open the decision tree
 - **Then** I see every question and every pattern that the questions lead to
 - **And** each pattern in the tree links to its pattern page
+
+Version 1 has no Patterns page.
 
 ### 2. Walk the tree on a card
 
