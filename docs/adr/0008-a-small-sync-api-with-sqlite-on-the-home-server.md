@@ -1,6 +1,6 @@
 # ADR-0008: A small sync API with SQLite on the home server
 
-**Status:** Accepted (2026-11-25)
+**Status:** Superseded by [ADR-0025](0025-no-sync-api-with-one-sqlite-database.md) (2026-12-30)
 
 ## Context
 

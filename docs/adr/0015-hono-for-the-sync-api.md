@@ -1,6 +1,6 @@
 # ADR-0015: Hono for the Sync API
 
-**Status:** Accepted (2026-12-06)
+**Status:** Superseded by [ADR-0025](0025-no-sync-api-with-one-sqlite-database.md) (2026-12-30)
 
 ## Context
 
