@@ -1,6 +1,6 @@
 # ADR-0009: Reach the home server through Tailscale Serve
 
-**Status:** Accepted (2026-11-25)
+**Status:** Superseded by [ADR-0025](0025-no-sync-api-with-one-sqlite-database.md) (2026-12-30)
 
 ## Context
 

@@ -1,6 +1,6 @@
 # ADR-0016: OpenAPI docs from Zod schemas, with the hc client
 
-**Status:** Accepted (2026-12-06)
+**Status:** Superseded by [ADR-0025](0025-no-sync-api-with-one-sqlite-database.md) (2026-12-30)
 
 ## Context
 
