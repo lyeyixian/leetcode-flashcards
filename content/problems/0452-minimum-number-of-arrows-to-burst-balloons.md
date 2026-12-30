@@ -25,6 +25,14 @@ constraints: "1 <= n <= 10^5, -2^31 <= x_start < x_end <= 2^31 - 1"
 
 - Try every set of arrow spots at balloon ends, smallest sets first. Exponential.
 
+```
+ends = [e for s, e in points]
+for k in range(1, n + 1):
+    for every set of k spots from ends:
+        if every balloon has a spot in it:
+            return k
+```
+
 ## Bottleneck
 
 - Some arrow must hit the balloon that ends first, at or before its end.
