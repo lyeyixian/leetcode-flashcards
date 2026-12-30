@@ -1,6 +1,6 @@
 # ADR-0011: Release an image on GHCR that the home server pulls
 
-**Status:** Accepted (2026-11-25)
+**Status:** Superseded by [ADR-0024](0024-run-the-flashcards-as-an-infinitary-panel.md) (2026-12-30)
 
 ## Context
 
