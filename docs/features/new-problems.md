@@ -1,6 +1,6 @@
 # New problems
 
-New problems are cards for LeetCode problems that you did not attempt yet. They come from popular lists first, then from your company lists. You get one when you ask after you finish your practice session, and you can choose to get one each day.
+New problems are cards for LeetCode problems that you did not attempt yet. They come from popular lists first, then from your company lists. You get one when you ask after you finish your practice session, and you can choose to get one each day. Later part: not in version 1 of the panel.
 
 **As** the person who practises LeetCode on the commute,
 **I want** new problems in the order of the popular lists, then my target companies,
