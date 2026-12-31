@@ -1,6 +1,6 @@
 # ADR-0028: One checked daily copy of the ratings database
 
-**Status:** Accepted (2026-12-31)
+**Status:** Accepted (2027-01-01)
 
 ## Context
 

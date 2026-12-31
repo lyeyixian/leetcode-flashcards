@@ -1,6 +1,6 @@
 # ADR-0032: Each rating holds its deck, first pattern pick and seconds
 
-**Status:** Accepted (2026-01-01)
+**Status:** Accepted (2027-01-01)
 
 ## Context
 

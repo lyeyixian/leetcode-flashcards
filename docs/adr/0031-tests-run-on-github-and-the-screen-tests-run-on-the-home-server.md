@@ -1,6 +1,6 @@
 # ADR-0031: Tests run on GitHub, and the screen tests run on the home server
 
-**Status:** Accepted (2026-01-01)
+**Status:** Accepted (2027-01-01)
 
 ## Context
 

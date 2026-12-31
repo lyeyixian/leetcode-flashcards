@@ -1,6 +1,6 @@
 # ADR-0033: The home server works out each day's cards
 
-**Status:** Accepted (2026-01-01)
+**Status:** Accepted (2027-01-01)
 
 ## Context
 

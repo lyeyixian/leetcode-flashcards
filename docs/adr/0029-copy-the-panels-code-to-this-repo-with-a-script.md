@@ -1,6 +1,6 @@
 # ADR-0029: Copy the panel's code to this repo with a script
 
-**Status:** Accepted (2026-01-01)
+**Status:** Accepted (2027-01-01)
 
 ## Context
 
