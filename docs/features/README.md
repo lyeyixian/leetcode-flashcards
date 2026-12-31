@@ -1,6 +1,6 @@
 # LeetCode flashcards
 
-LeetCode flashcards is a practice site for your phone. You use it on your commute to practise LeetCode patterns. Each card shows a problem, and you recall the interview steps before you reveal them. Cards come back on a schedule that follows your ratings.
+LeetCode flashcards is a practice panel in Infinitary for your phone. You use it on your commute to practise LeetCode patterns. Each card shows a problem, and you recall the interview steps before you reveal them. Cards come back on a schedule that follows your ratings.
 
 ## Features
 
