@@ -33,6 +33,8 @@ PANEL = {
 ENTRY = (
     "---\n"
     "title: How a fuse works\n"
+    "topic: Home\n"
+    "learned: 2027-01-02\n"
     "---\n\n"
     "Q: How a fuse works?\n\n"
     "A: A made-up answer about how a fuse works.\n\n"
@@ -205,6 +207,14 @@ class CopyPanel(unittest.TestCase):
     def test_text_only_in_an_html_entry_stops_the_copy(self):
         write(self.entries, {"why-a-kettle-clicks-off.html": '<p class="answer">A made-up sentence that only the html holds.</p>\n'})
         result = self.run_script(self.commit({"engine/tree.ts": "export {};\n// A made-up sentence that only the html holds.\n"}))
+
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("flashcards-panel/engine/tree.ts:2: a run of 7 words from an entry", result.stdout.splitlines())
+        self.assertFalse(self.copy.exists())
+
+    def test_a_pasted_title_block_stops_the_copy(self):
+        block = "title: How a fuse works\ntopic: Home\nlearned: 2027-01-02\n"
+        result = self.run_script(self.commit({"engine/tree.ts": f"export {{}};\n{block}"}))
 
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("flashcards-panel/engine/tree.ts:2: a run of 7 words from an entry", result.stdout.splitlines())
