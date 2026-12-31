@@ -33,9 +33,12 @@ ADDRESSES = (
 PLACE = re.compile(r'export const (\w+) = "(/[^"\\]+)";')
 # The folder of the private repository's entries, named in places.ts.
 ENTRIES = "LEARNED"
-# Shorter lines are template headings and phrases that the made-up fixtures share.
-ENTRY_LINE = 25
-ENTRY_MARK = re.compile(r"^(?:[-*>]\s+|[QA]:\s+)")
+# Runs of this many words from an entry are searched for. Shorter runs, such as
+# headings, also occur in ordinary code and in the made-up fixtures.
+ENTRY_WORDS = 7
+WORD = re.compile(r"[a-z0-9]+")
+FRONT_KEY = re.compile(r"^[\w-]+:\s+")
+TAG = re.compile(r"<style.*?</style>|<[^>]*>", re.IGNORECASE | re.DOTALL)
 
 
 def git(workspace, *args):
@@ -89,17 +92,36 @@ def private_names(folders):
     return {name.lower() for name in names}
 
 
-def entry_lines(folder):
-    """The lines of 25 characters or more in the entries, lower case, without list or question marks."""
+def entry_runs(folder):
+    """Each run of ENTRY_WORDS words in the entries' .md and .html files, as a tuple of lower-case words.
+
+    A markdown file's front matter keys (title:, topic:) are dropped, so only the values count.
+    An HTML file's tags and styles are dropped, so only its text counts.
+    """
     if not folder.is_dir():
         sys.exit(f"The {ENTRIES} folder in places.ts is not a folder, so entry text cannot be searched for")
-    lines = set()
-    for path in folder.rglob("*.md"):
-        for line in path.read_text(encoding="utf-8").splitlines():
-            text = ENTRY_MARK.sub("", line.strip()).lower()
-            if len(text) >= ENTRY_LINE:
-                lines.add(text)
-    return lines
+    runs = set()
+    for path in folder.rglob("*"):
+        if path.suffix not in (".md", ".html") or not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        if path.suffix == ".html":
+            text = TAG.sub(" ", text)
+        else:
+            text = "\n".join(FRONT_KEY.sub("", line) for line in text.splitlines())
+        words = WORD.findall(text.lower())
+        runs.update(tuple(words[i:i + ENTRY_WORDS]) for i in range(len(words) - ENTRY_WORDS + 1))
+    return runs
+
+
+def entry_run_lines(text, runs):
+    """The line numbers where a run from an entry starts in the text."""
+    words = [(word, number) for number, line in enumerate(text.splitlines(), 1) for word in WORD.findall(line.lower())]
+    return {
+        words[i][1]
+        for i in range(len(words) - ENTRY_WORDS + 1)
+        if tuple(word for word, _ in words[i:i + ENTRY_WORDS]) in runs
+    }
 
 
 def is_address(candidate):
@@ -112,7 +134,7 @@ def is_address(candidate):
     return True
 
 
-def private_details(name, data, names, entries):
+def private_details(name, data, names, runs):
     """Yield one line for each private detail in a file, without repeating it."""
     where = f"{COPY}/{name}"
     if any(private in name.lower() for private in names):
@@ -124,15 +146,10 @@ def private_details(name, data, names, entries):
     if "\0" in text:
         yield f"{where}: not a text file, so it cannot be searched"
         return
-    # Most files hold no entry line, so each line is compared only when one is in the file.
-    lowered = text.lower()
-    matched = {entry for entry in entries if entry in lowered}
     for number, line in enumerate(text.splitlines(), 1):
         at = f"{where}:{number}:"
         if any(private in line.lower() for private in names):
             yield f"{at} a private name from places.ts"
-        if any(entry in line.lower() for entry in matched):
-            yield f"{at} a line of text from an entry"
         if HOME_PATH.search(line):
             yield f"{at} a home folder path"
         # A licence must keep its author's copyright line, address and all.
@@ -141,6 +158,8 @@ def private_details(name, data, names, entries):
             yield f"{at} an email address"
         if any(is_address(m[0]) for pattern in ADDRESSES for m in pattern.finditer(line)):
             yield f"{at} an IP address"
+    for number in sorted(entry_run_lines(text, runs)):
+        yield f"{where}:{number}: a run of {ENTRY_WORDS} words from an entry"
 
 
 def main(workspace, commit, root):
@@ -155,9 +174,9 @@ def main(workspace, commit, root):
     if ENTRIES not in folders:
         sys.exit(f"places.ts names no {ENTRIES} folder, so entry text cannot be searched for")
     names = private_names(folders.values())
-    entries = entry_lines(Path(folders[ENTRIES]))
+    runs = entry_runs(Path(folders[ENTRIES]))
     files["places.ts"] = (
-        "// Placeholders. Put the folder of the cards and the folder for the ratings here.\n"
+        "// Placeholders. Put the folder of the cards, the folder for the ratings and the folder of the entries here.\n"
         + "".join(f'export const {key} = "/path/to/{key.lower()}";\n' for key in folders)
     ).encode()
     manifest = json.loads(files["manifest.json"])
@@ -167,7 +186,7 @@ def main(workspace, commit, root):
     copy = Path(root, COPY)
     kept = copy / README
     searched = {**files, README: kept.read_bytes()} if kept.exists() else files
-    found = [line for name in sorted(searched) for line in private_details(name, searched[name], names, entries)]
+    found = [line for name in sorted(searched) for line in private_details(name, searched[name], names, runs)]
     if found:
         print(*found, sep="\n")
         print(f"Nothing was copied: {len(found)} private details in {SOURCE}/ at {commit}")
@@ -183,7 +202,7 @@ def main(workspace, commit, root):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     print(f"Copied {len(files)} files from {SOURCE}/ at {commit} into {COPY}/")
-    print(f"Found no private name, home folder path, email address, IP address or entry text, searched {len(entries)} entry lines")
+    print(f"Found no private name, home folder path, email address, IP address or entry text, searched {len(runs)} runs of {ENTRY_WORDS} words from the entries")
     return 0
 
 
