@@ -1,6 +1,6 @@
 # Desk list
 
-The desk list is a weekly list of problems to code at a desk. It holds the cards that you rated `Again` or `Hard` that week. You use it to turn what you recall on the train into code that you write and run.
+The desk list is a weekly list of problems to code at a desk. It holds the cards that you rated `Again` or `Hard` that week. You use it to turn what you recall on the train into code that you write and run. Later part: not in version 1 of the panel.
 
 **As** the person who practises LeetCode on the commute,
 **I want** a list of the problems I struggled with this week,
