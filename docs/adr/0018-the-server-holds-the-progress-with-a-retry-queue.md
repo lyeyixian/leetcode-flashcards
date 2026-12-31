@@ -1,6 +1,6 @@
 # ADR-0018: The server holds the progress, with a retry queue
 
-**Status:** Accepted (2026-12-06)
+**Status:** Superseded by [ADR-0027](0027-one-save-per-rating-with-a-key-from-the-card.md) (2026-12-31)
 
 ## Context
 
