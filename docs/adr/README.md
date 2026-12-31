@@ -33,3 +33,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0027](0027-one-save-per-rating-with-a-key-from-the-card.md) | One save per rating, with a key from the card | Accepted |
 | [0028](0028-one-checked-daily-copy-of-the-ratings-database.md) | One checked daily copy of the ratings database | Accepted |
 | [0029](0029-copy-the-panels-code-to-this-repo-with-a-script.md) | Copy the panel's code to this repo with a script | Accepted |
+| [0030](0030-the-panel-carries-four-packages-as-files.md) | The panel carries four packages as files | Accepted |
