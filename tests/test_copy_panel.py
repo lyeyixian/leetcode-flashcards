@@ -132,6 +132,7 @@ class CopyPanel(unittest.TestCase):
         name = "a private name from places.ts"
         cases = [
             ("// sam's server\n", name),
+            (f"// {self.entries}\n", name),
             ("// ratings are in data/deck-ratings\n", name),
             ('const c = "work/card-notes";\n', name),
             ('const d = "/home/alex/notes";\n', home),
@@ -183,11 +184,33 @@ class CopyPanel(unittest.TestCase):
         result = self.run_script(self.commit({"engine/tree.ts": f"export {{}};\n// {ENTRY_TEXT}\n"}))
 
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
-        self.assertIn("flashcards-panel/engine/tree.ts:2: a line of text from an entry", result.stdout.splitlines())
+        self.assertIn("flashcards-panel/engine/tree.ts:2: a run of 7 words from an entry", result.stdout.splitlines())
         self.assertNotIn(ENTRY_TEXT, result.stdout)
         self.assertFalse(self.copy.exists())
 
-    def test_a_short_heading_that_the_made_up_entries_share_does_not_stop_the_copy(self):
+    def test_half_of_an_entry_sentence_stops_the_copy(self):
+        result = self.run_script(self.commit({"engine/tree.ts": "export {};\n// A made-up answer about how a\n"}))
+
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("flashcards-panel/engine/tree.ts:2: a run of 7 words from an entry", result.stdout.splitlines())
+        self.assertFalse(self.copy.exists())
+
+    def test_an_entry_sentence_wrapped_over_two_lines_stops_the_copy_at_its_first_line(self):
+        result = self.run_script(self.commit({"engine/tree.ts": "export {};\n// A made-up answer about\n// how a fuse works\n"}))
+
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("flashcards-panel/engine/tree.ts:2: a run of 7 words from an entry", result.stdout.splitlines())
+        self.assertFalse(self.copy.exists())
+
+    def test_text_only_in_an_html_entry_stops_the_copy(self):
+        write(self.entries, {"why-a-kettle-clicks-off.html": '<p class="answer">A made-up sentence that only the html holds.</p>\n'})
+        result = self.run_script(self.commit({"engine/tree.ts": "export {};\n// A made-up sentence that only the html holds.\n"}))
+
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("flashcards-panel/engine/tree.ts:2: a run of 7 words from an entry", result.stdout.splitlines())
+        self.assertFalse(self.copy.exists())
+
+    def test_a_heading_of_fewer_than_seven_words_does_not_stop_the_copy(self):
         result = self.run_script(self.commit({"engine/tree.ts": "export {};\n// ## Key points\n"}))
 
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -195,7 +218,7 @@ class CopyPanel(unittest.TestCase):
 
     def test_an_entries_folder_that_is_missing_or_not_named_stops_the_copy(self):
         cases = [
-            ("names no LEARNED folder", PANEL["places.ts"], "LEARNED"),
+            ("names no LEARNED folder", PANEL["places.ts"], "places.ts names no LEARNED folder"),
             ("names a folder that is not there", PANEL["places.ts"] + f'export const LEARNED = "{self.entries}-gone";\n', "is not a folder"),
         ]
         for label, places, word in cases:
