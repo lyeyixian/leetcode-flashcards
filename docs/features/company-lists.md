@@ -1,6 +1,6 @@
 # Company lists
 
-Company lists are the companies that you target, in the order that you want their problems. You find them under `Company lists` in `Settings`. You use them to choose which company problems come to you after the popular lists.
+Company lists are the companies that you target, in the order that you want their problems. You find them under `Company lists` in `Settings`. You use them to choose which company problems come to you after the popular lists. Later part: not in version 1 of the panel.
 
 **As** the person who practises LeetCode on the commute,
 **I want** to choose and order the companies I target,
