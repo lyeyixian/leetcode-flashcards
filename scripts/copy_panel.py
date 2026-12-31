@@ -38,9 +38,9 @@ ENTRIES = "LEARNED"
 ENTRY_WORDS = 7
 WORD = re.compile(r"[a-z0-9]+")
 TAG = re.compile(r"<style.*?</style>|<[^>]*>", re.IGNORECASE | re.DOTALL)
-# A date, with its time when it has one. A run of words never crosses one, so entries
-# that share a date and format words such as learned or suggested are not linked.
-DATE = re.compile(r"\d{4}-\d{2}-\d{2}(?:T[\d:]+)?")
+# A date. A run of words never crosses one, so entries that share a date and
+# format words such as learned or suggested are not linked.
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
 def git(workspace, *args):
