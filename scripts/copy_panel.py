@@ -31,6 +31,11 @@ ADDRESSES = (
     re.compile(r"(?<![\w:.])[0-9A-Fa-f]{0,4}(?::[0-9A-Fa-f]{0,4}){2,7}(?![\w:])"),
 )
 PLACE = re.compile(r'export const (\w+) = "(/[^"\\]+)";')
+# The folder of the private repository's entries, named in places.ts.
+ENTRIES = "LEARNED"
+# Shorter lines are template headings and phrases that the made-up fixtures share.
+ENTRY_LINE = 25
+ENTRY_MARK = re.compile(r"^(?:[-*>]\s+|[QA]:\s+)")
 
 
 def git(workspace, *args):
@@ -84,6 +89,19 @@ def private_names(folders):
     return {name.lower() for name in names}
 
 
+def entry_lines(folder):
+    """The lines of 25 characters or more in the entries, lower case, without list or question marks."""
+    if not folder.is_dir():
+        sys.exit(f"The {ENTRIES} folder in places.ts is not a folder, so entry text cannot be searched for")
+    lines = set()
+    for path in folder.rglob("*.md"):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            text = ENTRY_MARK.sub("", line.strip()).lower()
+            if len(text) >= ENTRY_LINE:
+                lines.add(text)
+    return lines
+
+
 def is_address(candidate):
     if not any(c.isdigit() for c in candidate):
         return False
@@ -94,7 +112,7 @@ def is_address(candidate):
     return True
 
 
-def private_details(name, data, names):
+def private_details(name, data, names, entries):
     """Yield one line for each private detail in a file, without repeating it."""
     where = f"{COPY}/{name}"
     if any(private in name.lower() for private in names):
@@ -106,10 +124,15 @@ def private_details(name, data, names):
     if "\0" in text:
         yield f"{where}: not a text file, so it cannot be searched"
         return
+    # Most files hold no entry line, so each line is compared only when one is in the file.
+    lowered = text.lower()
+    matched = {entry for entry in entries if entry in lowered}
     for number, line in enumerate(text.splitlines(), 1):
         at = f"{where}:{number}:"
         if any(private in line.lower() for private in names):
             yield f"{at} a private name from places.ts"
+        if any(entry in line.lower() for entry in matched):
+            yield f"{at} a line of text from an entry"
         if HOME_PATH.search(line):
             yield f"{at} a home folder path"
         # A licence must keep its author's copyright line, address and all.
@@ -129,7 +152,10 @@ def main(workspace, commit, root):
         sys.exit(f"{SOURCE}/{README} would take the place of the copy's own {README}")
 
     folders = places(files["places.ts"].decode("utf-8"))
+    if ENTRIES not in folders:
+        sys.exit(f"places.ts names no {ENTRIES} folder, so entry text cannot be searched for")
     names = private_names(folders.values())
+    entries = entry_lines(Path(folders[ENTRIES]))
     files["places.ts"] = (
         "// Placeholders. Put the folder of the cards and the folder for the ratings here.\n"
         + "".join(f'export const {key} = "/path/to/{key.lower()}";\n' for key in folders)
@@ -141,7 +167,7 @@ def main(workspace, commit, root):
     copy = Path(root, COPY)
     kept = copy / README
     searched = {**files, README: kept.read_bytes()} if kept.exists() else files
-    found = [line for name in sorted(searched) for line in private_details(name, searched[name], names)]
+    found = [line for name in sorted(searched) for line in private_details(name, searched[name], names, entries)]
     if found:
         print(*found, sep="\n")
         print(f"Nothing was copied: {len(found)} private details in {SOURCE}/ at {commit}")
@@ -157,7 +183,7 @@ def main(workspace, commit, root):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
     print(f"Copied {len(files)} files from {SOURCE}/ at {commit} into {COPY}/")
-    print("Found no private name, home folder path, email address or IP address")
+    print(f"Found no private name, home folder path, email address, IP address or entry text, searched {len(entries)} entry lines")
     return 0
 
 
