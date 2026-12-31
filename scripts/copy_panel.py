@@ -37,7 +37,6 @@ ENTRIES = "LEARNED"
 # headings, also occur in ordinary code and in the made-up fixtures.
 ENTRY_WORDS = 7
 WORD = re.compile(r"[a-z0-9]+")
-FRONT_KEY = re.compile(r"^[\w-]+:\s+")
 TAG = re.compile(r"<style.*?</style>|<[^>]*>", re.IGNORECASE | re.DOTALL)
 
 
@@ -95,8 +94,9 @@ def private_names(folders):
 def entry_runs(folder):
     """Each run of ENTRY_WORDS words in the entries' .md and .html files, as a tuple of lower-case words.
 
-    A markdown file's front matter keys (title:, topic:) are dropped, so only the values count.
-    An HTML file's tags and styles are dropped, so only its text counts.
+    An HTML file's tags and styles are dropped, so only its text counts. Everything
+    else counts as written, front matter keys included, because a copied file
+    may paste them.
     """
     if not folder.is_dir():
         sys.exit(f"The {ENTRIES} folder in places.ts is not a folder, so entry text cannot be searched for")
@@ -107,8 +107,6 @@ def entry_runs(folder):
         text = path.read_text(encoding="utf-8")
         if path.suffix == ".html":
             text = TAG.sub(" ", text)
-        else:
-            text = "\n".join(FRONT_KEY.sub("", line) for line in text.splitlines())
         words = WORD.findall(text.lower())
         runs.update(tuple(words[i:i + ENTRY_WORDS]) for i in range(len(words) - ENTRY_WORDS + 1))
     return runs
