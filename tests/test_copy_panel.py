@@ -220,6 +220,17 @@ class CopyPanel(unittest.TestCase):
         self.assertIn("flashcards-panel/engine/tree.ts:2: a run of 7 words from an entry", result.stdout.splitlines())
         self.assertFalse(self.copy.exists())
 
+    def test_an_unrelated_entry_that_shares_only_a_date_and_format_words_does_not_stop_the_copy(self):
+        # The made-up entries and real ones share dates and format words, but no idea.
+        write(self.entries, {"why-ice-floats.md": (
+            "---\ntitle: Why ice floats\ntopic: Water\nlearned: 2027-01-02\nsuggested: true\n---\n\n"
+            "Q: Why does ice float on water?\n\nA: Ice is less dense than liquid water.\n"
+        )})
+        result = self.run_script(self.commit({"engine/tree.ts": "export {};\n// learned: 2027-01-02\n// suggested: true\n// Q: How a fuse works?\n"}))
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue((self.copy / "engine" / "tree.ts").exists())
+
     def test_a_heading_of_fewer_than_seven_words_does_not_stop_the_copy(self):
         result = self.run_script(self.commit({"engine/tree.ts": "export {};\n// ## Key points\n"}))
 
