@@ -29,6 +29,19 @@ PANEL = {
 }
 
 
+# One made-up entry of the private repository. Its answer line is searched for in the copy.
+ENTRY = (
+    "---\n"
+    "title: How a fuse works\n"
+    "---\n\n"
+    "Q: How a fuse works?\n\n"
+    "A: A made-up answer about how a fuse works.\n\n"
+    "## Key points\n\n"
+    "- A made-up key point about a fuse.\n"
+)
+ENTRY_TEXT = "A made-up answer about how a fuse works."
+
+
 def git(folder, *args):
     env = {
         **os.environ,
@@ -66,12 +79,16 @@ class CopyPanel(unittest.TestCase):
         self.workspace = Path(temporary.name, "workspace")
         self.repository = Path(temporary.name, "repository")
         self.copy = self.repository / "flashcards-panel"
+        self.entries = Path(temporary.name, "entries")
         self.workspace.mkdir()
         self.repository.mkdir()
+        self.entries.mkdir()
+        write(self.entries, {"how-a-fuse-works.md": ENTRY})
         git(self.workspace, "init", "-q")
 
     def commit(self, changes=None):
-        write(self.workspace / "flashcards", {**PANEL, **(changes or {})})
+        places = PANEL["places.ts"] + f'export const LEARNED = "{self.entries}";\n'
+        write(self.workspace / "flashcards", {**PANEL, "places.ts": places, **(changes or {})})
         git(self.workspace, "add", "-A")
         git(self.workspace, "commit", "-qm", "panel")
         return git(self.workspace, "rev-parse", "HEAD")
@@ -100,6 +117,7 @@ class CopyPanel(unittest.TestCase):
             [
                 'export const CARDS = "/path/to/cards";',
                 'export const RATINGS = "/path/to/ratings";',
+                'export const LEARNED = "/path/to/learned";',
             ],
         )
         self.assertEqual(
@@ -160,6 +178,33 @@ class CopyPanel(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("flashcards-panel/ratings.sqlite: not a text file, so it cannot be searched", result.stdout)
         self.assertFalse(self.copy.exists())
+
+    def test_text_from_an_entry_stops_the_copy_and_names_its_line(self):
+        result = self.run_script(self.commit({"engine/tree.ts": f"export {{}};\n// {ENTRY_TEXT}\n"}))
+
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("flashcards-panel/engine/tree.ts:2: a line of text from an entry", result.stdout.splitlines())
+        self.assertNotIn(ENTRY_TEXT, result.stdout)
+        self.assertFalse(self.copy.exists())
+
+    def test_a_short_heading_that_the_made_up_entries_share_does_not_stop_the_copy(self):
+        result = self.run_script(self.commit({"engine/tree.ts": "export {};\n// ## Key points\n"}))
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue((self.copy / "engine" / "tree.ts").exists())
+
+    def test_an_entries_folder_that_is_missing_or_not_named_stops_the_copy(self):
+        cases = [
+            ("names no LEARNED folder", PANEL["places.ts"], "LEARNED"),
+            ("names a folder that is not there", PANEL["places.ts"] + f'export const LEARNED = "{self.entries}-gone";\n', "is not a folder"),
+        ]
+        for label, places, word in cases:
+            with self.subTest(label):
+                result = self.run_script(self.commit({"places.ts": places}))
+
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(word, result.stderr)
+                self.assertFalse(self.copy.exists())
 
     def test_a_places_file_it_cannot_read_stops_the_copy(self):
         places = PANEL["places.ts"] + 'export const NOTES = join(homedir(), "notes");\n'
