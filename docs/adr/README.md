@@ -35,3 +35,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0029](0029-copy-the-panels-code-to-this-repo-with-a-script.md) | Copy the panel's code to this repo with a script | Accepted |
 | [0030](0030-the-panel-carries-four-packages-as-files.md) | The panel carries four packages as files | Accepted |
 | [0031](0031-tests-run-on-github-and-the-screen-tests-run-on-the-home-server.md) | Tests run on GitHub, and the screen tests run on the home server | Accepted |
+| [0032](0032-each-rating-holds-its-deck-first-pattern-pick-and-seconds.md) | Each rating holds its deck, first pattern pick and seconds | Accepted |
