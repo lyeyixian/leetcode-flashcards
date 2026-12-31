@@ -1,6 +1,6 @@
 # ADR-0014: One repo with pnpm workspaces
 
-**Status:** Accepted (2026-12-06)
+**Status:** Superseded by [ADR-0029](0029-copy-the-panels-code-to-this-repo-with-a-script.md) (2027-01-01)
 
 ## Context
 
