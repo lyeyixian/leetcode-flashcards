@@ -1,6 +1,6 @@
 # Patterns page
 
-The patterns page lists all the patterns. Each pattern has its own page with how to recognise it, its templates and its problems. You use it to study a pattern before or after you practise its cards.
+The patterns page lists all the patterns. Each pattern has its own page with how to recognise it, its templates and its problems. You use it to study a pattern before or after you practise its cards. Later part: not in version 1 of the panel.
 
 **As** the person who practises LeetCode on the commute,
 **I want** to read each pattern, its templates and how to spot it,
