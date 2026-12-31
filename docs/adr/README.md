@@ -36,3 +36,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0030](0030-the-panel-carries-four-packages-as-files.md) | The panel carries four packages as files | Accepted |
 | [0031](0031-tests-run-on-github-and-the-screen-tests-run-on-the-home-server.md) | Tests run on GitHub, and the screen tests run on the home server | Accepted |
 | [0032](0032-each-rating-holds-its-deck-first-pattern-pick-and-seconds.md) | Each rating holds its deck, first pattern pick and seconds | Accepted |
+| [0033](0033-the-home-server-works-out-each-days-cards.md) | The home server works out each day's cards | Accepted |
