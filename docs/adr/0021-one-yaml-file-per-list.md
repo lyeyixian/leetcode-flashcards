@@ -10,7 +10,7 @@ Options: one YAML file per list, a `lists` field in the front matter of each car
 
 ## Decision
 
-Each list is one file in `content/lists/`, such as `blind-75.yaml` or `company-google.yaml`, with the list name and an ordered list of problem numbers. `content/companies.yaml` names each company on LeetCode. The web app reads these files with `gray-matter` and `zod`, and the build fails if a file breaks its schema, or if a card names a pattern that does not exist.
+Each list is one file in `content/lists/`, such as `blind-75.yaml` or `company-google.yaml`, with the list name and an ordered list of problem numbers. `content/companies.yaml` names each company on LeetCode. The panel reads these files with `yaml` and `zod` ([ADR-0030](0030-the-panel-carries-four-packages-as-files.md)). The checks on GitHub fail if a file breaks its schema, or if a card names a pattern that does not exist. If a card file breaks, the panel keeps the last good cards and names the broken file.
 
 ## Consequences
 
