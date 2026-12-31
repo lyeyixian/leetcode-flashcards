@@ -1,6 +1,6 @@
 # Flashcards panel
 
-This folder is a copy of the code and tests of the Flashcards panel, an Infinitary panel for practising the cards in `content/`. The running panel lives in the Infinitary Personal workspace, in `flashcards/`. Nothing runs from this copy, and it holds no ratings.
+This folder is a copy of the code and tests of the Flashcards panel, an Infinitary panel with two decks. The first practises the cards in `content/`. The second, What you learned, reads entries: one Markdown or HTML file for each explanation its owner wrote. An entry holds a front matter block with its title, topic and dates, a question and its answer, key points, and the explanation with a drawing. `tests/fixtures/entries/` holds made-up entries in that format for the tests. The running panel lives in the Infinitary Personal workspace, in `flashcards/`. Nothing runs from this copy, and it holds no ratings and no real entry.
 
 This repository is public, so two files differ from the running panel. `places.ts` holds placeholder folders, and `manifest.json` has no `origin`. To run the panel from this copy, put your own folders in `places.ts`: the cards, the ratings and the entries.
 
@@ -19,7 +19,7 @@ python3 scripts/copy_panel.py "$panel" COMMIT
 The script replaces everything in this folder except this README. It searches every file first, this README too. If it finds one of these, it names the file and line and copies nothing:
 
 - a folder named in `places.ts`, two folder names from it side by side, or the account name in it
-- a line of 25 characters or more from an entry in the entries folder that `places.ts` names as `LEARNED`. Shorter lines, such as headings, are not searched.
+- a run of 7 words from an entry in the entries folder that `places.ts` names as `LEARNED`, in either its `.md` or its `.html` file. The script drops front matter keys and HTML tags before it counts words, so a run inside a title or a tag still counts. A title or sentence shorter than 7 words is not searched.
 - a home folder path, an email address or an IP address
 - a file that is not text, such as a database
 
@@ -27,7 +27,7 @@ If `places.ts` names no `LEARNED` folder, or that folder is not there, the scrip
 
 A copyright line in `vendor/licences/` may hold its author's email address, because the licence requires that line.
 
-The script does not look for people's names, computer names, web addresses, passwords, keys, ratings typed into a file, or entry text that is shorter than 25 characters or reworded. Read the whole change for those before you commit it.
+The script does not look for people's names, computer names, web addresses, passwords, keys, ratings typed into a file, or entry text that is reworded, or that is shorter than 7 words in a row. Read the whole change for those before you commit it.
 
 ## Run the tests
 
