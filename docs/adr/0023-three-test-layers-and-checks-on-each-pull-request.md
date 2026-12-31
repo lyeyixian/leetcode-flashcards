@@ -1,6 +1,6 @@
 # ADR-0023: Three test layers and checks on each pull request
 
-**Status:** Accepted (2026-12-06)
+**Status:** Superseded by [ADR-0031](0031-tests-run-on-github-and-the-screen-tests-run-on-the-home-server.md) (2027-01-01)
 
 ## Context
 

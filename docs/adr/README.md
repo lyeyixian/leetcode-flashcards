@@ -26,7 +26,7 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0020](0020-daily-backups-on-the-same-disk.md) | Daily backups on the same disk | Superseded by [ADR-0028](0028-one-checked-daily-copy-of-the-ratings-database.md) |
 | [0021](0021-one-yaml-file-per-list.md) | One YAML file per list | Accepted |
 | [0022](0022-the-last-setting-change-to-arrive-wins.md) | The last setting change to arrive wins | Accepted |
-| [0023](0023-three-test-layers-and-checks-on-each-pull-request.md) | Three test layers and checks on each pull request | Accepted |
+| [0023](0023-three-test-layers-and-checks-on-each-pull-request.md) | Three test layers and checks on each pull request | Superseded by [ADR-0031](0031-tests-run-on-github-and-the-screen-tests-run-on-the-home-server.md) |
 | [0024](0024-run-the-flashcards-as-an-infinitary-panel.md) | Run the flashcards as an Infinitary panel | Accepted |
 | [0025](0025-no-sync-api-with-one-sqlite-database.md) | No sync API, with one SQLite database on the home server | Accepted |
 | [0026](0026-node-built-in-sqlite-not-drizzle.md) | Node's built-in SQLite, not Drizzle on better-sqlite3 | Accepted |
@@ -34,3 +34,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0028](0028-one-checked-daily-copy-of-the-ratings-database.md) | One checked daily copy of the ratings database | Accepted |
 | [0029](0029-copy-the-panels-code-to-this-repo-with-a-script.md) | Copy the panel's code to this repo with a script | Accepted |
 | [0030](0030-the-panel-carries-four-packages-as-files.md) | The panel carries four packages as files | Accepted |
+| [0031](0031-tests-run-on-github-and-the-screen-tests-run-on-the-home-server.md) | Tests run on GitHub, and the screen tests run on the home server | Accepted |
