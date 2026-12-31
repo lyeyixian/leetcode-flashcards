@@ -19,7 +19,7 @@ python3 scripts/copy_panel.py "$panel" COMMIT
 The script replaces everything in this folder except this README. It searches every file first, this README too. If it finds one of these, it names the file and line and copies nothing:
 
 - a folder named in `places.ts`, two folder names from it side by side, or the account name in it
-- a run of 7 words from an entry in the entries folder that `places.ts` names as `LEARNED`, in either its `.md` or its `.html` file. The script drops HTML tags and styles before it counts words, so text inside a tag's attributes is not searched. Front matter counts like any other text. A title or sentence shorter than 7 words is not searched.
+- a run of 7 words from an entry in the entries folder that `places.ts` names as `LEARNED`, in either its `.md` or its `.html` file. The script drops HTML tags and styles before it counts words, so text inside a tag's attributes is not searched. Front matter counts like any other text. A run never crosses a date, so an entry and a copied file that share only dates and format words do not match. A title or sentence shorter than 7 words, or one cut short by a date, is not searched.
 - a home folder path, an email address or an IP address
 - a file that is not text, such as a database
 
