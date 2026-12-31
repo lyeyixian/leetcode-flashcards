@@ -38,6 +38,9 @@ ENTRIES = "LEARNED"
 ENTRY_WORDS = 7
 WORD = re.compile(r"[a-z0-9]+")
 TAG = re.compile(r"<style.*?</style>|<[^>]*>", re.IGNORECASE | re.DOTALL)
+# A date, with its time when it has one. A run of words never crosses one, so entries
+# that share a date and format words such as learned or suggested are not linked.
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}(?:T[\d:]+)?")
 
 
 def git(workspace, *args):
@@ -96,7 +99,7 @@ def entry_runs(folder):
 
     An HTML file's tags and styles are dropped, so only its text counts. Everything
     else counts as written, front matter keys included, because a copied file
-    may paste them.
+    may paste them. Dates end a run, on both sides of the check.
     """
     if not folder.is_dir():
         sys.exit(f"The {ENTRIES} folder in places.ts is not a folder, so entry text cannot be searched for")
@@ -107,19 +110,28 @@ def entry_runs(folder):
         text = path.read_text(encoding="utf-8")
         if path.suffix == ".html":
             text = TAG.sub(" ", text)
-        words = WORD.findall(text.lower())
-        runs.update(tuple(words[i:i + ENTRY_WORDS]) for i in range(len(words) - ENTRY_WORDS + 1))
+        runs.update(words for words, _ in word_runs(text))
     return runs
+
+
+def word_runs(text):
+    """Each run of ENTRY_WORDS words in the text that holds no date, with the line where it starts."""
+    tokens = []
+    for number, line in enumerate(text.splitlines(), 1):
+        for i, piece in enumerate(DATE.split(line.lower())):
+            if i:
+                tokens.append((None, number))
+            tokens.extend((word, number) for word in WORD.findall(piece))
+    for i in range(len(tokens) - ENTRY_WORDS + 1):
+        window = tokens[i:i + ENTRY_WORDS]
+        words = tuple(word for word, _ in window)
+        if None not in words:
+            yield words, window[0][1]
 
 
 def entry_run_lines(text, runs):
     """The line numbers where a run from an entry starts in the text."""
-    words = [(word, number) for number, line in enumerate(text.splitlines(), 1) for word in WORD.findall(line.lower())]
-    return {
-        words[i][1]
-        for i in range(len(words) - ENTRY_WORDS + 1)
-        if tuple(word for word, _ in words[i:i + ENTRY_WORDS]) in runs
-    }
+    return {line for words, line in word_runs(text) if words in runs}
 
 
 def is_address(candidate):
