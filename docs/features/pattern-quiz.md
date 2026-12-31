@@ -1,6 +1,6 @@
 # Pattern quiz
 
-The pattern quiz is a fast second mode. It shows only the problem and asks you to pick its pattern from 4 choices. Each card takes about 10 seconds, so you can do many on a short trip.
+The pattern quiz is a fast second mode. It shows only the problem and asks you to pick its pattern from 4 choices. Each card takes about 10 seconds, so you can do many on a short trip. Later part: not in version 1 of the panel.
 
 **As** the person who practises LeetCode on the commute,
 **I want** to name the pattern of many problems quickly,
