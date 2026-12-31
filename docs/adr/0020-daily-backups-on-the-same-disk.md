@@ -1,6 +1,6 @@
 # ADR-0020: Daily backups on the same disk
 
-**Status:** Accepted (2026-12-06)
+**Status:** Superseded by [ADR-0028](0028-one-checked-daily-copy-of-the-ratings-database.md) (2027-01-01)
 
 ## Context
 
