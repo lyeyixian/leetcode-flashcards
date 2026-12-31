@@ -17,7 +17,7 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0011](0011-release-an-image-on-ghcr-that-the-home-server-pulls.md) | Release an image on GHCR that the home server pulls | Superseded by [ADR-0024](0024-run-the-flashcards-as-an-infinitary-panel.md) |
 | [0012](0012-back-up-on-the-server-and-rebuild-from-a-device.md) | Back up on the server and rebuild from a device | Superseded by [0020](0020-daily-backups-on-the-same-disk.md) |
 | [0013](0013-tune-the-fsrs-weights-after-version-1.md) | Tune the FSRS weights after version 1 | Accepted |
-| [0014](0014-one-repo-with-pnpm-workspaces.md) | One repo with pnpm workspaces | Accepted |
+| [0014](0014-one-repo-with-pnpm-workspaces.md) | One repo with pnpm workspaces | Superseded by [ADR-0029](0029-copy-the-panels-code-to-this-repo-with-a-script.md) |
 | [0015](0015-hono-for-the-sync-api.md) | Hono for the Sync API | Superseded by [ADR-0025](0025-no-sync-api-with-one-sqlite-database.md) |
 | [0016](0016-openapi-docs-from-zod-schemas-with-the-hc-client.md) | OpenAPI docs from Zod schemas, with the hc client | Superseded by [ADR-0025](0025-no-sync-api-with-one-sqlite-database.md) |
 | [0017](0017-drizzle-orm-on-better-sqlite3.md) | Drizzle ORM on better-sqlite3 | Superseded by [ADR-0026](0026-node-built-in-sqlite-not-drizzle.md) |
@@ -32,3 +32,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0026](0026-node-built-in-sqlite-not-drizzle.md) | Node's built-in SQLite, not Drizzle on better-sqlite3 | Accepted |
 | [0027](0027-one-save-per-rating-with-a-key-from-the-card.md) | One save per rating, with a key from the card | Accepted |
 | [0028](0028-one-checked-daily-copy-of-the-ratings-database.md) | One checked daily copy of the ratings database | Accepted |
+| [0029](0029-copy-the-panels-code-to-this-repo-with-a-script.md) | Copy the panel's code to this repo with a script | Accepted |
