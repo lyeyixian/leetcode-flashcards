@@ -1,6 +1,6 @@
 # ADR-0017: Drizzle ORM on better-sqlite3
 
-**Status:** Accepted (2026-12-06)
+**Status:** Superseded by [ADR-0026](0026-node-built-in-sqlite-not-drizzle.md) (2026-12-31)
 
 ## Context
 

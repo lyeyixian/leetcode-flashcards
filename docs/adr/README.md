@@ -20,7 +20,7 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0014](0014-one-repo-with-pnpm-workspaces.md) | One repo with pnpm workspaces | Accepted |
 | [0015](0015-hono-for-the-sync-api.md) | Hono for the Sync API | Superseded by [ADR-0025](0025-no-sync-api-with-one-sqlite-database.md) |
 | [0016](0016-openapi-docs-from-zod-schemas-with-the-hc-client.md) | OpenAPI docs from Zod schemas, with the hc client | Superseded by [ADR-0025](0025-no-sync-api-with-one-sqlite-database.md) |
-| [0017](0017-drizzle-orm-on-better-sqlite3.md) | Drizzle ORM on better-sqlite3 | Accepted |
+| [0017](0017-drizzle-orm-on-better-sqlite3.md) | Drizzle ORM on better-sqlite3 | Superseded by [ADR-0026](0026-node-built-in-sqlite-not-drizzle.md) |
 | [0018](0018-the-server-holds-the-progress-with-a-retry-queue.md) | The server holds the progress, with a retry queue | Accepted |
 | [0019](0019-next-js-web-app-next-to-the-hono-api.md) | A Next.js web app next to the Hono API | Superseded by [ADR-0024](0024-run-the-flashcards-as-an-infinitary-panel.md) |
 | [0020](0020-daily-backups-on-the-same-disk.md) | Daily backups on the same disk | Accepted |
@@ -29,3 +29,4 @@ One file per decision. A decision that changes gets a new file, and the status o
 | [0023](0023-three-test-layers-and-checks-on-each-pull-request.md) | Three test layers and checks on each pull request | Accepted |
 | [0024](0024-run-the-flashcards-as-an-infinitary-panel.md) | Run the flashcards as an Infinitary panel | Accepted |
 | [0025](0025-no-sync-api-with-one-sqlite-database.md) | No sync API, with one SQLite database on the home server | Accepted |
+| [0026](0026-node-built-in-sqlite-not-drizzle.md) | Node's built-in SQLite, not Drizzle on better-sqlite3 | Accepted |
