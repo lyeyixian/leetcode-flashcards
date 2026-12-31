@@ -1,4 +1,4 @@
-/** The content types that the pages get. All of them are plain JSON, so a server page can pass them to the browser. */
+/** The content types that the panel gets. All of them are plain JSON, so the server half can pass them to the screen. */
 
 export const STEP_NAMES = [
   "Pattern",

@@ -3,10 +3,14 @@ import { Button, MicroLabel } from "@infinitary/ui";
 import type { PanelProps } from "@infinitary/contracts";
 import { type Item, OneCard, RATINGS, type Rated } from "./card.tsx";
 import type { DecisionTree } from "./engine/content/types.ts";
+import { LearnedSession, LookBack } from "./learned.tsx";
 import styles from "./panel.css";
 
 type Deck = { id: string; name: string; due: number; fresh: number; limit: number };
-type Start = { decks: Deck[]; trouble: string | null; last: { card: string; rating: number } | null };
+type Learned = { name: string; due: number; fresh: number; limit: number; waiting: number; saved: number; trouble: string | null };
+type Start = { decks: Deck[]; trouble: string | null; last: { card: string; rating: number } | null; learned: Learned; lastLearned: { title: string; rating: number } | null };
+/** Which part of the second deck is open. */
+type View = "practise" | "waits" | "all";
 type Session = { items: Item[]; patterns: { id: string; name: string }[]; tree: DecisionTree; seen: { card: number; pattern: string }[]; more: number[]; nextDue: string | null };
 type Reply = { kept: number; order: number[]; more: number[]; nextDue: string | null };
 /** Today's cards as the panel holds them. `turn` gives each showing of a card its own rating id. */
@@ -20,11 +24,12 @@ class NoSignal extends Error {
   constructor() { super(NO_SIGNAL); }
 }
 
-export default function Flashcards({ invoke, rail }: PanelProps) {
+export default function Flashcards({ invoke, rail, store }: PanelProps) {
   const [start, setStart] = useState<Start | null>(null);
   const [day, setDay] = useState<Today | null>(null);
   const [said, setSaid] = useState<string | null>(null);
   const [wrong, setWrong] = useState<string | null>(null);
+  const [view, setView] = useState<View | null>(null);
   const busy = useRef(false);
 
   /** The server's answer, its own fault in words, or NoSignal. */
@@ -51,7 +56,7 @@ export default function Flashcards({ invoke, rail }: PanelProps) {
     const s = await call<Start>("start", { offset: offset() });
     setStart(s);
     const d = s.decks[0]!;
-    left(d.due + d.fresh);
+    left(d.due + d.fresh + s.learned.due + s.learned.fresh);
     if (s.last) setSaid(`Last saved: ${s.last.card.split("/")[1]}, ${RATINGS[s.last.rating - 1]}`);
   }), []);
   useEffect(look, []);
@@ -63,6 +68,11 @@ export default function Flashcards({ invoke, rail }: PanelProps) {
   const open = (extra: number[]) => void act(async () => setDay(await load(extra)));
   const setLimit = (cards: number) => void act(async () => {
     await call("setNewCards", { cards });
+    setStart(await call<Start>("start", { offset: offset() }));
+  });
+
+  const setCards = (cards: number) => void act(async () => {
+    await call("setCards", { cards });
     setStart(await call<Start>("start", { offset: offset() }));
   });
 
@@ -80,7 +90,14 @@ export default function Flashcards({ invoke, rail }: PanelProps) {
   const shell = (body: unknown) => <div className="fc"><style>{styles}</style>{body as never}</div>;
   const alert = (text: string | null) => text && <p role="alert" className="unsent">{text}</p>;
   if (!start) return shell(wrong ? <>{alert(wrong)}<Button variant="primary" onClick={look}>Try again</Button></> : <p>Getting your cards</p>);
+  if (view) {
+    const home = () => { setView(null); look(); };
+    const noSignal = (e: unknown) => e instanceof NoSignal;
+    return shell(view === "practise" ? <LearnedSession call={call} store={store} noSignal={noSignal} back={home} left={left} />
+      : <LookBack key={view} call={call} store={store} noSignal={noSignal} back={home} waiting={view === "waits"} />);
+  }
   if (!day) {
+    const two = start.learned;
     return shell(<>
       {alert(wrong ?? start.trouble)}
       {start.decks.map((d) => <section key={d.id} className="deck">
@@ -95,6 +112,23 @@ export default function Flashcards({ invoke, rail }: PanelProps) {
         <Button variant="primary" onClick={() => open([])}>Start</Button>
       </section>)}
       {said && <p className="last">{said}</p>}
+      <section className="deck second">
+        <h3>{two.name}</h3>
+        {two.trouble && <p role="alert" className="unsent">{two.trouble}</p>}
+        {two.saved === 0 ? <p>Nothing saved yet</p> : <>
+          <p>{`${two.due} due, ${two.fresh} new`}</p>
+          <p className="limit">
+            <span>Cards a day</span>
+            <Button variant="secondary" aria-label="Fewer cards a day" disabled={two.limit <= 1} onClick={() => setCards(two.limit - 1)}>-</Button>
+            <b>{two.limit}</b>
+            <Button variant="secondary" aria-label="More cards a day" disabled={two.limit >= 20} onClick={() => setCards(two.limit + 1)}>+</Button>
+          </p>
+          <Button variant="primary" aria-label="Start What you learned" onClick={() => setView("practise")}>Start</Button>
+          <Button variant="secondary" onClick={() => setView("waits")}>{`What waits for the deck (${two.waiting})`}</Button>
+          <Button variant="secondary" onClick={() => setView("all")}>{`Look back at all ${two.saved}`}</Button>
+          {start.lastLearned && <p className="last">{`Last saved: ${start.lastLearned.title}, ${RATINGS[start.lastLearned.rating - 1]}`}</p>}
+        </>}
+      </section>
     </>);
   }
   const back = () => { setDay(null); look(); };

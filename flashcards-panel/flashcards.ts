@@ -8,6 +8,7 @@ import { planDay } from "./engine/plan.ts";
 import { listTags } from "./engine/tags.ts";
 import type { Entry } from "./engine/shared.ts";
 import { startOfDay } from "./engine/time.ts";
+import { learnedIn, TABLES as LEARNED_TABLES } from "./learned.ts";
 
 export type Rating = { id: string; card: string; rating: number; time: string; device: string; kind: "session" | "extra"; picked?: string | null; pickSeconds?: number | null };
 export type Day = { offset: number; extra?: number[] };
@@ -21,7 +22,7 @@ create table if not exists ratings (
 create table if not exists settings (key text primary key, value text not null) strict;
 create trigger if not exists ratings_no_update before update on ratings begin select raise(abort, 'a saved rating never changes'); end;
 create trigger if not exists ratings_no_delete before delete on ratings begin select raise(abort, 'a saved rating never changes'); end;
-create trigger if not exists ratings_no_replace before insert on ratings when exists (select 1 from ratings where id = new.id) begin select raise(abort, 'a saved rating never changes'); end;`;
+create trigger if not exists ratings_no_replace before insert on ratings when exists (select 1 from ratings where id = new.id) begin select raise(abort, 'a saved rating never changes'); end;${LEARNED_TABLES}`;
 const PUT_BACK = "Put the copy back first.";
 const shape = (db: DatabaseSync) => new Map((db.prepare("select name, sql from sqlite_master where sql is not null").all() as { name: string; sql: string }[]).map((o) => [o.name, o.sql]));
 
@@ -55,8 +56,8 @@ function openRatings(file: string, copies: string, hasCopy: boolean, clock: () =
 }
 const newestChange = (dir: string): string => { let newest = 0, files = 0; const go = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) go(p); else { files++; newest = Math.max(newest, statSync(p).mtimeMs); } } }; go(dir); return `${files} ${newest}`; };
 
-/** The flashcards kept in `folder`, with the cards read from `cardsFolder`. */
-export function flashcardsIn(folder: string, cardsFolder: string, clock: () => number = Date.now) {
+/** The flashcards kept in `folder`, with the cards read from `cardsFolder` and the ideas from `ideasFolder`. */
+export function flashcardsIn(folder: string, cardsFolder: string, clock: () => number = Date.now, ideasFolder = join(folder, "entries")) {
   const file = join(folder, "flashcards.sqlite"), copies = join(folder, "copies"), copy = join(copies, "flashcards.sqlite");
   // Never start empty when a copy shows there were ratings.
   if (!existsSync(file) && existsSync(copy)) throw new Error(`The ratings database is missing, and a copy of it is there. ${PUT_BACK}`);
@@ -67,17 +68,31 @@ export function flashcardsIn(folder: string, cardsFolder: string, clock: () => n
   const db = openRatings(file, copies, existsSync(copy), clock);
 
   let content: Content | null = null, seen = "", cardTrouble: string | null = null;
-  const cards = () => { const now = newestChange(cardsFolder); if (now !== seen) { seen = now; try { content = readContent(cardsFolder); cardTrouble = null; } catch (e) { cardTrouble = (e as Error).message; if (!content) throw e; } } return content!; };
+  // With no good cards yet, each ask reads again, so each one names the broken file.
+  const cards = () => { const now = newestChange(cardsFolder); if (now !== seen || !content) { seen = now; try { content = readContent(cardsFolder); cardTrouble = null; } catch (e) { cardTrouble = (e as Error).message; if (!content) throw e; } } return content!; };
   const limit = () => Number((db.prepare("select value from settings where key = ?").get(`${DECK}/new_cards_per_day`) as { value: string } | undefined)?.value ?? LIMIT.usual);
   const log = () => (db.prepare("select id, card, rating, time, device, kind from ratings where card glob ?").all(`${DECK}/*`) as unknown as (Omit<Entry, "card"> & { card: string })[]).map((e) => ({ ...e, card: Number(e.card.slice(DECK.length + 1)) }) as Entry);
   const plan = (offset: number, extra: number[] = []) => planDay(cards() as never, log(), { newCardsPerDay: limit(), dailyNewProblem: false, companies: [] }, new Date(clock()), extra, offset);
   const count = (d: DatabaseSync) => Number((d.prepare("select count(*) n from ratings").get() as { n: number }).n);
 
+  /** Saves a rating once, and answers with the one that was kept. */
+  const keep = (r: Rating) => {
+    db.exec("begin immediate"); let kept: number;
+    try {
+      const had = db.prepare("select rating from ratings where id = ?").get(r.id) as { rating: number } | undefined;
+      if (!had) db.prepare("insert into ratings values (?,?,?,?,?,?,?,?,?)").run(r.id, r.card, r.rating, r.time, r.device, r.kind, new Date(clock()).toISOString(), r.picked ?? null, r.pickSeconds ?? null);
+      kept = had?.rating ?? r.rating; db.exec("commit");
+    } catch (e) { db.exec("rollback"); throw e; }
+    return kept;
+  };
+  const learned = learnedIn(db, ideasFolder, clock, keep);
+
   return {
+    learned,
     /** False once the database file has gone from under it. */
     there: () => existsSync(file),
     /** The start page. */
-    start: async ({ offset }: { offset: number }) => { const p = plan(offset); return { decks: [{ id: DECK, name: "LeetCode", due: p.dueCount, fresh: p.newCount, limit: limit() }], trouble: cardTrouble, last: db.prepare("select card, rating, time from ratings order by received_at desc, rowid desc limit 1").get() ?? null }; },
+    start: async ({ offset }: { offset: number }) => { const p = plan(offset); return { decks: [{ id: DECK, name: "LeetCode", due: p.dueCount, fresh: p.newCount, limit: limit() }], trouble: cardTrouble, last: db.prepare("select card, rating, time from ratings where card glob ? order by received_at desc, rowid desc limit 1").get(`${DECK}/*`) ?? null, learned: learned.start({ offset }), lastLearned: learned.last() }; },
     /** The cards still to do today, whole, so each one opens with no signal. */
     session: async ({ offset, extra = [] }: Day) => {
       const c = cards(), p = plan(offset, extra);
@@ -98,12 +113,7 @@ export function flashcardsIn(folder: string, cardsFolder: string, clock: () => n
     },
     /** Saves a rating once. A second tap with the same id answers with the rating that was kept. */
     rate: async (r: Rating, { offset, extra = [] }: { offset: number; extra?: number[] }) => {
-      db.exec("begin immediate"); let kept: number;
-      try {
-        const had = db.prepare("select rating from ratings where id = ?").get(r.id) as { rating: number } | undefined;
-        if (!had) db.prepare("insert into ratings values (?,?,?,?,?,?,?,?,?)").run(r.id, r.card, r.rating, r.time, r.device, r.kind, new Date(clock()).toISOString(), r.picked ?? null, r.pickSeconds ?? null);
-        kept = had?.rating ?? r.rating; db.exec("commit");
-      } catch (e) { db.exec("rollback"); throw e; }
+      const kept = keep(r);
       const p = plan(offset, extra); return { kept, order: p.queue.map((q) => q.card), more: p.moreCards, nextDue: p.nextDue?.toISOString() ?? null };
     },
     setNewCards: async ({ cards: n }: { cards: number }) => { if (!Number.isInteger(n) || n < LIMIT.least || n > LIMIT.most) throw new Error(`New cards a day goes from ${LIMIT.least} to ${LIMIT.most}`); db.prepare("insert into settings values (?, ?) on conflict (key) do update set value = excluded.value").run(`${DECK}/new_cards_per_day`, String(n)); return n; },

@@ -1,6 +1,6 @@
 // The rules, one test for each numbered check in the specs that version 1 covers, then the design's own checks.
 import assert from "node:assert/strict";
-import { chmodSync, cpSync, existsSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
@@ -311,6 +311,27 @@ test("a broken card file keeps the last good cards and names the file", async ()
   await assert.rejects(practice(p.dir, cards).f.start({ offset: KL }), /0207-course-schedule\.md/);
 });
 
+test("after a restart with a broken card file, every ask names the file", async () => {
+  // Made-up cards: four patterns, a tree that leads to each, and one card file that is not a card.
+  const cards = join(folder(), "..", "content"), ids = ["red", "green", "blue", "pink"];
+  for (const d of ["patterns", "problems"]) mkdirSync(join(cards, d), { recursive: true });
+  ids.forEach((id, i) => writeFileSync(join(cards, `patterns/${id}.md`), [
+    "---", `id: ${id}`, `name: ${id}`, `order: ${i + 1}`, "problems: []", `lookalikes: [${ids.filter((x) => x !== id).join(", ")}]`, "---",
+    ...["Core idea", "Recognise it", "Brute force it beats", "Templates", "Problems", "Cost"].map((s) => `## ${s}`), ""].join("\n")));
+  writeFileSync(join(cards, "decision-tree.yaml"), JSON.stringify({ root: "q1", questions: {
+    q1: { text: "Red?", yes: "red", no: "q2" }, q2: { text: "Green?", yes: "green", no: "q3" }, q3: { text: "Blue?", yes: "blue", no: "pink" } } }));
+  writeFileSync(join(cards, "companies.yaml"), "companies: []\n");
+  writeFileSync(join(cards, "problems/0001-made-up.md"), "not a card\n");
+
+  const p = practice(folder(), cards), named = /problems\/0001-made-up\.md/;
+  await assert.rejects(p.f.start({ offset: KL }), named);
+  await assert.rejects(p.f.start({ offset: KL }), named);
+  await assert.rejects(p.today(), named);
+  // The made-up folder has no other fault: with the broken file gone, the same store reads it.
+  rmSync(join(cards, "problems/0001-made-up.md"));
+  assert.equal((await p.deck()).fresh, 0);
+});
+
 /** The hidden pieces of a code block, one string for each thing a tap opens, with no spaces. */
 const hidden = (code: string[]) => {
   const out: string[] = [];
@@ -319,7 +340,7 @@ const hidden = (code: string[]) => {
 };
 const whole = (code: string[]) => blankCode(code.join("\n")).map((l) => l.map((p) => p.text).join("")).join("\n");
 
-// The left form is one line, as on main today. The right form is the same code wrapped inside brackets.
+// The left form is one line. The right form is the same code wrapped inside brackets, as main has it since 6aa1c8c.
 const wrapped: [string, string[], string[], string[]][] = [
   ["a condition, as in 0090", ["for i in range(start, n):", "    if i > start and nums[i] == nums[i - 1]: continue"],
     ["for i in range(start, n):", "    if (i > start", "            and nums[i] == nums[i - 1]):", "        continue"], ["i>startandnums[i]==nums[i-1]"]],

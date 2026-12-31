@@ -2,7 +2,7 @@
 
 This folder is a copy of the code and tests of the Flashcards panel, an Infinitary panel for practising the cards in `content/`. The running panel lives in the Infinitary Personal workspace, in `flashcards/`. Nothing runs from this copy, and it holds no ratings.
 
-This repository is public, so two files differ from the running panel. `places.ts` holds placeholder folders, and `manifest.json` has no `origin`. To run the panel from this copy, put your own two folders in `places.ts`.
+This repository is public, so two files differ from the running panel. `places.ts` holds placeholder folders, and `manifest.json` has no `origin`. To run the panel from this copy, put your own folders in `places.ts`: the cards, the ratings and the entries.
 
 The four packages in `vendor/` are kept as files, with their licence texts in `vendor/licences/`.
 
@@ -19,12 +19,15 @@ python3 scripts/copy_panel.py "$panel" COMMIT
 The script replaces everything in this folder except this README. It searches every file first, this README too. If it finds one of these, it names the file and line and copies nothing:
 
 - a folder named in `places.ts`, two folder names from it side by side, or the account name in it
+- a line of 25 characters or more from an entry in the entries folder that `places.ts` names as `LEARNED`. Shorter lines, such as headings, are not searched.
 - a home folder path, an email address or an IP address
 - a file that is not text, such as a database
 
+If `places.ts` names no `LEARNED` folder, or that folder is not there, the script copies nothing, because it cannot search for entry text.
+
 A copyright line in `vendor/licences/` may hold its author's email address, because the licence requires that line.
 
-The script does not look for people's names, computer names, web addresses, passwords, keys or ratings typed into a file. Read the whole change for those before you commit it.
+The script does not look for people's names, computer names, web addresses, passwords, keys, ratings typed into a file, or entry text that is shorter than 25 characters or reworded. Read the whole change for those before you commit it.
 
 ## Run the tests
 

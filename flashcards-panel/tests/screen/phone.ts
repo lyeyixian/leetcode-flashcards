@@ -37,15 +37,15 @@ async function compiler(work: string) {
   return need()(out).compilePersonalModule;
 }
 
-/** Compiles this panel with its two folders pointed at made-up ones. */
+/** Compiles this panel with its folders pointed at made-up ones. */
 export async function build(cards: string) {
-  const work = mkdtempSync(join(tmpdir(), "flashcards-screen-")), dir = join(work, "ws", ID), data = join(work, "data");
+  const work = mkdtempSync(join(tmpdir(), "flashcards-screen-")), dir = join(work, "ws", ID), data = join(work, "data"), entries = join(work, "entries");
   mkdirSync(dir, { recursive: true });
   cpSync(PANEL, dir, { recursive: true, filter: (f) => !f.startsWith(join(PANEL, "tests")) });
-  writeFileSync(join(dir, "places.ts"), `export const CARDS = ${JSON.stringify(cards)};\nexport const RATINGS = ${JSON.stringify(data)};\n`);
+  writeFileSync(join(dir, "places.ts"), `export const CARDS = ${JSON.stringify(cards)};\nexport const RATINGS = ${JSON.stringify(data)};\nexport const LEARNED = ${JSON.stringify(entries)};\n`);
   const compile = await compiler(work), made: Record<string, any> = {};
   for (const kind of ["panel", "server"]) made[kind] = await compile({ extensionId: ID, extensionDir: dir, kind, cacheRoot: join(work, "cache") });
-  return { work, data, made };
+  return { work, data, entries, made };
 }
 
 export async function phone({ made }: Awaited<ReturnType<typeof build>>, theme = "dark", width = 358) {
@@ -74,11 +74,20 @@ export async function phone({ made }: Awaited<ReturnType<typeof build>>, theme =
     p.send({ type: "invoke", call: n, action, input });
   });
   const state = { online: true, dropReply: false, document: null as any };
+  /** The panel's own saved values, which the app keeps beside the panel. */
+  const saved = new Map<string, unknown>();
   const native = async (m: any) => {
     if (m.type === "hash") return m.scripts.map((x: string) => pin(Buffer.from(x)));
     if (m.type === "document") return (state.document = m), true;
     if (m.type !== "ask") return true;
-    if (m.channel === "inf:plugins:db") return { ok: true, result: { value: null, entries: [] } };
+    if (m.channel === "inf:plugins:db") {
+      if (!state.online) throw new Error("The computer can't be reached");
+      const { op, key, value } = m.args.at(-1);
+      if (op === "set") saved.set(key, value);
+      if (op === "delete") saved.delete(key);
+      // As the computer answers: the value alone, and none for a key that is not set.
+      return saved.has(key) ? { value: saved.get(key) } : {};
+    }
     if (m.channel !== "inf:plugins:invoke") return null;
     const [, action, input] = m.args;
     if (!state.online) throw new Error("The computer can't be reached");
@@ -131,5 +140,5 @@ export async function phone({ made }: Awaited<ReturnType<typeof build>>, theme =
     kill();
     process.off("exit", kill);
   };
-  return { state, errors, open, close };
+  return { state, saved, errors, open, close };
 }
