@@ -2,7 +2,7 @@
 
     node --test 'flashcards/tests/*.test.ts'
 
-The rules tests use a made-up database in a temporary folder and read the real cards. Where `places.ts` holds no real folder, set `CARDS` to the `content/` folder of the card project.
+The rules tests use a made-up database in a temporary folder and read the real cards. The second deck's tests use the made-up entries in `fixtures/entries/`, written by the nightly job's own code, so no test reads a real entry. Where `places.ts` holds no real folder, set `CARDS` to the `content/` folder of the card project.
 
 The screen tests skip unless `FLASHCARDS_LAB` names a tool folder outside this workspace. They run the panel in the iPhone app's own page code, in WebKit. To make that folder:
 
