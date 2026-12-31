@@ -79,7 +79,7 @@ The ratings database holds no cards. The cards stay in the project, and the pane
 ## What stays out of this repo
 
 - The ratings. The repo is public, so the ratings live only in the ratings database on the home server.
-- The two private folder names of the panel. They are in `places.ts`, which is not copied to GitHub. See [ADR-0029](../adr/0029-copy-the-panels-code-to-this-repo-with-a-script.md).
+- The three private folder names of the panel. They are in `places.ts`, which is not copied to GitHub. See [ADR-0029](../adr/0029-copy-the-panels-code-to-this-repo-with-a-script.md).
 
 ## Later steps
 

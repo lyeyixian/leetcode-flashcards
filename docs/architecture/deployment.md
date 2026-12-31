@@ -67,12 +67,13 @@ sequenceDiagram
 |---|---|---|
 | `CARDS` | `places.ts`, held back from GitHub | The folder of the cards on the home server |
 | `RATINGS` | `places.ts`, held back from GitHub | The folder of the ratings database, `~/srv/flashcards/` |
+| `LEARNED` | `places.ts`, held back from GitHub | The folder of the learning entries, read by the What you learned deck |
 
 ## One-time setup
 
 These steps prepare the home server. They are a proposal until the panel is built.
 
 1. Make the folder `~/srv/flashcards/` for your user only, mode 700.
-2. Write `places.ts` with the two folders of this server. It is not copied to GitHub.
+2. Write `places.ts` with the three folders of this server: the cards, the ratings and the learning entries. It is not copied to GitHub.
 3. Build the panel in the Personal workspace of Infinitary, and open it in the Panels tab on your iPhone.
 4. Add a daily job that writes the daily copy, as [ADR-0028](../adr/0028-one-checked-daily-copy-of-the-ratings-database.md) describes.
