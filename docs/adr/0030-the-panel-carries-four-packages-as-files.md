@@ -1,6 +1,6 @@
 # ADR-0030: The panel carries four packages as files
 
-**Status:** Accepted (2026-01-01)
+**Status:** Accepted (2027-01-01)
 
 ## Context
 
