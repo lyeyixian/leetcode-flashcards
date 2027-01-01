@@ -1,5 +1,5 @@
 """A pseudocode line over 45 characters fails the check, which names its file
-and line (LEF-5, decision 7: split long code lines by hand, for the iPhone)."""
+and line (plan of 28 December 2026, decision 7: split long code lines by hand, for the iPhone)."""
 
 import subprocess
 import sys
