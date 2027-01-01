@@ -4,7 +4,7 @@
 
 ## Context
 
-ADR-0017 chose Drizzle ORM on better-sqlite3 for the sync API. That API is gone (ADR-0025). The panel runs in Infinitary and writes one SQLite file itself (ADR-0025). A panel cannot install packages, so each package is a file the panel carries (ADR-0030). LEF-5 notes that Node, which runs the panel, has SQLite built in.
+ADR-0017 chose Drizzle ORM on better-sqlite3 for the sync API. That API is gone (ADR-0025). The panel runs in Infinitary and writes one SQLite file itself (ADR-0025). A panel cannot install packages, so each package is a file the panel carries (ADR-0030). The plan of 28 December 2026 notes that Node, which runs the panel, has SQLite built in.
 
 Options: Drizzle ORM on better-sqlite3, better-sqlite3 alone, the SQLite module built into Node.
 

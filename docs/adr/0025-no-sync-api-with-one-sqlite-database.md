@@ -4,7 +4,7 @@
 
 ## Context
 
-ADR-0008 planned a sync API, built with Hono (ADR-0015) and described with OpenAPI (ADR-0016). It was reached through Tailscale Serve (ADR-0009), and it trusted the Tailscale identity of the owner (ADR-0010). The panel of ADR-0024 runs inside Infinitary and has no server of its own. On 28 December 2026 the owner chose one SQLite database for the ratings, the same layout as the journal panel (LEF-5, decision 3).
+ADR-0008 planned a sync API, built with Hono (ADR-0015) and described with OpenAPI (ADR-0016). It was reached through Tailscale Serve (ADR-0009), and it trusted the Tailscale identity of the owner (ADR-0010). The panel of ADR-0024 runs inside Infinitary and has no server of its own. On 28 December 2026 the owner chose one SQLite database for the ratings, the same layout as the journal panel (plan of 28 December 2026, decision 3).
 
 Options: a sync API with SQLite on the home server, one SQLite database written by the panel, PostgreSQL on the job search app's server, a plain text file.
 

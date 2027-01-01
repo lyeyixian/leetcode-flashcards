@@ -67,6 +67,6 @@ Version 1 has no menu. The menu comes with the later parts.
 - **Only you use the flashcards in this version.** You said on 26 Nov 2026 that you are the only person for now. Opening it to other people is for a later version.
 - **The menu labels.** You agreed on 26 Nov 2026 to `Practice`, `Pattern quiz`, `Patterns` and `Settings`. You chose `Pattern quiz` over `Drill`.
 - **The new problem controls are in `Settings`.** You agreed to this on 26 Nov 2026.
-- **The panel, not the website.** You chose this on 28 Dec 2026 (LEF-5). Version 1 has no home screen icon and no page menu. Both are later parts.
+- **The panel, not the website.** You chose this on 28 Dec 2026 (plan of 28 Dec 2026). Version 1 has no home screen icon and no page menu. Both are later parts.
 - **The label `No connection. Check your signal.`** It replaces the website's label, which named Tailscale. You accepted it on 30 Dec 2026, with the other words of this change.
 - **The desk list has its own page in the menu.** You chose this on 26 Nov 2026, over a link inside `Practice`.

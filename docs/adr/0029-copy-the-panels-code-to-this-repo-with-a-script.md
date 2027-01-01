@@ -4,7 +4,7 @@
 
 ## Context
 
-The panel runs from the Personal workspace, because only that program runs a panel with its own server, and the ratings file needs it. This repo is public, so the panel's code also goes here as a copy. The owner chose a copy in this repo, next to the cards and the specs (LEF-5, decision 10).
+The panel runs from the Personal workspace, because only that program runs a panel with its own server, and the ratings file needs it. This repo is public, so the panel's code also goes here as a copy. The owner chose a copy in this repo, next to the cards and the specs (plan of 28 December 2026, decision 10).
 
 Options: a copy in this repo made by a script, commands in a README that a person follows, no copy on GitHub.
 

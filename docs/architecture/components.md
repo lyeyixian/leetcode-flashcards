@@ -4,7 +4,7 @@ This page shows what happens in the main flows of the panel, and how the panel s
 
 ## How the panel server works out the cards of a day
 
-The panel server reads the ratings and the card content, and works out each list below. The panel asks for the day's cards when the person taps Start, and it draws what the server sends. Two phones show the same cards, because the server holds the ratings. These rules are the design of LEF-5, version 1.
+The panel server reads the ratings and the card content, and works out each list below. The panel asks for the day's cards when the person taps Start, and it draws what the server sends. Two phones show the same cards, because the server holds the ratings. These rules are the design of the plan of 28 December 2026, version 1.
 
 - A day ends at midnight on the clock of the phone. The phone sends its time zone with each request.
 - Due cards: each card whose due time is before the end of today. A due card stays due until it gets a rating.

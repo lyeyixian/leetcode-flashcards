@@ -4,7 +4,7 @@
 
 ## Context
 
-The rules of the panel are tested with made-up ratings and the real cards. The screen tests use the iPhone app's own page code, which cannot go on GitHub, so they run only on the home server (LEF-5, choice 22). Each card must pass a check before a pull request merges (LEF-5, choice 23). ADR-0023 set three test layers and checks on each pull request, for the website.
+The rules of the panel are tested with made-up ratings and the real cards. The screen tests use the iPhone app's own page code, which cannot go on GitHub, so they run only on the home server (plan of 28 December 2026, choice 22). Each card must pass a check before a pull request merges (plan of 28 December 2026, choice 23). ADR-0023 set three test layers and checks on each pull request, for the website.
 
 Options: rules tests on GitHub and screen tests on the home server, everything on the home server, a crewmate who checks each change by hand.
 

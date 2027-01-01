@@ -4,7 +4,7 @@
 
 ## Context
 
-ADR-0004 let the web app work out the state of each card from the log. The panel runs in Infinitary, and the owner chose that the home server works out today's cards, so the iPhone and the laptop always agree (LEF-5, choice 6). The other way was the page on the phone, which record 0004 described. The owner accepted that a session needs a signal (LEF-5, decision 6).
+ADR-0004 let the web app work out the state of each card from the log. The panel runs in Infinitary, and the owner chose that the home server works out today's cards, so the iPhone and the laptop always agree (plan of 28 December 2026, choice 6). The other way was the page on the phone, which record 0004 described. The owner accepted that a session needs a signal (plan of 28 December 2026, decision 6).
 
 Options: the home server, the page on the phone.
 

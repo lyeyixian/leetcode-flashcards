@@ -4,7 +4,7 @@
 
 ## Context
 
-A panel cannot install packages, so its code carries each one as a file (LEF-5, choice 19). The panel uses four: ts-fsrs 6.0.1 for the day each card comes back, yaml 2.9.1 for the lists and the top part of each card file, marked 18.4.1 for a card's text, and zod 4.6.7 to check that no card has a missing part. The other way was to write our own code for each part.
+A panel cannot install packages, so its code carries each one as a file (plan of 28 December 2026, choice 19). The panel uses four: ts-fsrs 6.0.1 for the day each card comes back, yaml 2.9.1 for the lists and the top part of each card file, marked 18.4.1 for a card's text, and zod 4.6.7 to check that no card has a missing part. The other way was to write our own code for each part.
 
 Options: the four packages as files with their licence texts, our own code for each part.
 

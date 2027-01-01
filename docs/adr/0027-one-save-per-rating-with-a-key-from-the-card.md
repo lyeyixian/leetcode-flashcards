@@ -4,7 +4,7 @@
 
 ## Context
 
-ADR-0018 kept an unsent rating in a retry queue in the browser, and sent it again when a request worked. The panel of ADR-0024 runs in Infinitary, and the iPhone can close the page with a rating still waiting. A queue cannot survive that. On 28 December 2026 the owner chose that the card stays when a rating is not sent. The owner taps again (LEF-5, decision 6).
+ADR-0018 kept an unsent rating in a retry queue in the browser, and sent it again when a request worked. The panel of ADR-0024 runs in Infinitary, and the iPhone can close the page with a rating still waiting. A queue cannot survive that. On 28 December 2026 the owner chose that the card stays when a rating is not sent. The owner taps again (plan of 28 December 2026, decision 6).
 
 Options: one key per card, a retry queue in the browser, last tap wins or both taps saved.
 

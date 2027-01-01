@@ -4,7 +4,7 @@
 
 ## Context
 
-ADR-0020 kept 14 daily copies of the progress database on the same disk. The panel keeps its ratings in one SQLite file (ADR-0025). Ratings are only added, so the newest copy holds every older rating too. The owner chose one copy, not 14 (LEF-5, ratings database part). The online backup of the other data on the server is planned in HOS-5, and it will take the copy, not the live file.
+ADR-0020 kept 14 daily copies of the progress database on the same disk. The panel keeps its ratings in one SQLite file (ADR-0025). Ratings are only added, so the newest copy holds every older rating too. The owner chose one copy, not 14 (plan of 28 December 2026, ratings database part). The online backup of the other data on the server is planned in HOS-5, and it will take the copy, not the live file.
 
 Options: one checked daily copy, 14 daily copies, the live file only.
 
